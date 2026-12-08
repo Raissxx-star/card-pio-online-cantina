@@ -1,0 +1,29 @@
+{
+  "name": "Cantina SENAI — Pratos & Lanches",
+  "short_name": "Cantina SENAI",
+  "description": "Cardápio digital da Cantina SENAI com pedidos online, pagamento PIX/crédito/débito, sistema de pontos e descontos (20% e 50%), mini jogos aprimorados, quiz interativo e áreas de acesso. Funciona 100% offline.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FAF5E8",
+  "theme_color": "#6B1220",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["food", "education", "productivity", "shopping"],
+  "icons": [
+    { "src": "icones/icon-192.png",          "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icon-512.png",          "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icones/apple-touch-icon.png",  "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Ver Cardápio",    "short_name": "Cardápio", "url": "./index.html#cardapio",     "icons": [{ "src": "icones/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mini Jogos",      "short_name": "Jogos",    "url": "./index.html#mini-jogos",   "icons": [{ "src": "icones/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Áreas de Acesso", "short_name": "Acesso",   "url": "./index.html#areas-acesso", "icons": [{ "src": "icones/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ajuda & Offline", "short_name": "Ajuda",    "url": "./ajuda.html",              "icons": [{ "src": "icones/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "prefer_related_applications": false
+}

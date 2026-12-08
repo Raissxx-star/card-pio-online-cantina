@@ -1,0 +1,77 @@
+{
+  "titulo": "Mini Jogos da Cantina SENAI",
+  "atualizadoEm": "2026-12-03",
+  "jogos": [
+    {
+      "id": "memoria",
+      "nome": "Jogo da Memória da Cantina",
+      "icone": "",
+      "subtitulo": "Lanches & Refeições",
+      "descricao": "Vire duas cartas por vez e encontre todos os pares usando as fotos reais dos nossos lanches e refeições. Escolha a dificuldade, faça combos seguidos e acumule pontos na sua carteira!",
+      "config": {
+        "numPares": 8,
+        "gridCols": 4,
+        "pontosBase": 950,
+        "penalidadeJogada": 8,
+        "penalidadeSeg": 2,
+        "bonusCombo": 65,
+        "dificuldades": {
+          "facil":   { "label": "Fácil (6 pares)",    "numPares": 6,  "gridCols": 3, "pontosBase": 600,  "penalidadeJogada": 6,  "penalidadeSeg": 2, "bonusCombo": 45 },
+          "normal":  { "label": "Normal (8 pares)",   "numPares": 8,  "gridCols": 4, "pontosBase": 950,  "penalidadeJogada": 8,  "penalidadeSeg": 2, "bonusCombo": 65 },
+          "dificil": { "label": "Difícil (10 pares)", "numPares": 10, "gridCols": 5, "pontosBase": 1400, "penalidadeJogada": 10, "penalidadeSeg": 2, "bonusCombo": 90 }
+        }
+      }
+    },
+    {
+      "id": "relampago",
+      "nome": "Desafio do Atendente",
+      "icone": "",
+      "subtitulo": "Pedido Relâmpago • 60s",
+      "descricao": "Um cliente virtual faz pedidos rápidos com condições reais (sem ovo, sem glúten, até R$ 20…). Acerte em sequência para ativar multiplicadores de combo até 3x!",
+      "config": {
+        "duracaoSeg": 60,
+        "pontosAcerto": 75,
+        "pontosErro": -15,
+        "bonusTempo": 6,
+        "comboEtapas": [
+          { "minStreak": 6, "mult": 3.0, "label": "COMBO 3x" },
+          { "minStreak": 3, "mult": 2.0, "label": "COMBO 2x" },
+          { "minStreak": 2, "mult": 1.5, "label": "COMBO 1.5x" }
+        ]
+      }
+    },
+    {
+      "id": "giro",
+      "nome": "Giro da Sorte",
+      "icone": "",
+      "subtitulo": "Roleta Diária de Pontos",
+      "descricao": "Gire a roleta visual 1 vez por dia e ganhe de 50 a 1.000 pontos bônus direto na sua carteira de fidelidade.",
+      "config": {
+        "premios": [500, 100, 1000, 150, 200, 50, 750, 250],
+        "limiteDiario": 1
+      }
+    },
+    {
+      "id": "combo",
+      "nome": "Monte o Combo",
+      "icone": "",
+      "subtitulo": "Chef do Intervalo",
+      "descricao": "Combine 2 itens reais do cardápio respeitando o orçamento e a restrição alimentar de cada cliente em 5 rodadas. Até 1.200 pontos por partida!",
+      "config": {
+        "rodadas": 5,
+        "pontosBaseRodada": 180,
+        "bonusPerfeito": 300
+      }
+    }
+  ],
+  "condicoes": [
+    { "id": "sem_ovo", "texto": "sem ovo", "icone": "", "filtro": { "alergia_exclui": "ovo" } },
+    { "id": "sem_gluten", "texto": "sem glúten", "icone": "", "filtro": { "alergia_exclui": "gluten" } },
+    { "id": "sem_leite", "texto": "sem leite / lactose", "icone": "", "filtro": { "alergia_exclui": "leite" } },
+    { "id": "ate_20", "texto": "até R$ 20,00", "icone": "", "filtro": { "preco_max": 20 } },
+    { "id": "ate_18", "texto": "até R$ 18,00", "icone": "", "filtro": { "preco_max": 18 } },
+    { "id": "sem_alergenos", "texto": "sem alérgenos cadastrados", "icone": "", "filtro": { "alergias_vazio": true } },
+    { "id": "so_refeicao", "texto": "prato comercial (Refeição)", "icone": "", "filtro": { "categoria": "refeicoes" } },
+    { "id": "so_lanche_barato", "texto": "lanche até R$ 15,00", "icone": "", "filtro": { "categoria": "lanches", "preco_max": 15 } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "usuarios": [
+    { "id": "u001", "papel": "aluno",        "nome": "Ana Beatriz Souza",   "usuario": "@anabeatriz", "anoNascimento": 2007, "localizacao": "SENAI - Bloco B", "email": "aluno@senai",  "senha": "aluno", "turma": "Téc. Informática - Tarde" },
+    { "id": "u002", "papel": "aluno",        "nome": "Pedro Henrique Lima", "usuario": "@pedrolima",  "anoNascimento": 2006, "localizacao": "SENAI - Bloco A", "email": "aluno2@senai", "senha": "aluno", "turma": "Mecatrônica - Manhã" },
+    { "id": "u003", "papel": "funcionario",  "nome": "Maria das Dores",     "usuario": "@mariacantina","anoNascimento": 1988, "localizacao": "SENAI - Cantina", "email": "func@senai",   "senha": "func",  "cargo": "Funcionário SENAI", "area": "Cantina" },
+    { "id": "u004", "papel": "funcionario",  "nome": "João Cozinheiro",     "usuario": "@joaocozinha", "anoNascimento": 1985, "localizacao": "SENAI - Cantina", "email": "func2@senai",  "senha": "func",  "cargo": "Funcionário SENAI", "area": "Cantina" },
+    { "id": "u005", "papel": "proprietario", "nome": "Sr. Carlos Mendes",   "usuario": "@carlosdono",  "anoNascimento": 1979, "localizacao": "SENAI - Direção", "email": "dono@senai",   "senha": "dono",  "cargo": "Proprietário" }
+  ],
+  "administradoresAutorizados": [
+    "Amira Jamal",
+    "Cicero Neres",
+    "Isabella Araújo",
+    "Sophia Roman",
+    "Júlia Fernandes",
+    "Raissa Silva"
+  ],
+  "papeis": [
+    { "id": "aluno",         "nome": "Aluno",         "icone": "", "cor": "#7B1E28", "descricao": "Acessa o cardápio, faz pedidos, joga e acumula pontos pra desconto." },
+    { "id": "funcionario",   "nome": "Funcionário",   "icone": "", "cor": "#8E1F2F", "descricao": "Recebe os pedidos, controla o status e a disponibilidade dos itens." },
+    { "id": "proprietario",  "nome": "Proprietário",  "icone": "", "cor": "#5C1A1B", "descricao": "Acompanha vendas, faturamento e gerencia o cardápio (CRUD)." },
+    { "id": "administrador", "nome": "Administrador", "icone": "", "cor": "#6B1220", "descricao": "Acesso exclusivo dos 6 administradores e criadores autorizados." }
+  ]
+}

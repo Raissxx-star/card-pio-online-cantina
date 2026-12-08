@@ -1,0 +1,198 @@
+{
+  "titulo": "Quiz Interativo da Cantina SENAI",
+  "atualizadoEm": "2026-11-24",
+  "modos": [
+    {
+      "id": "alergias",
+      "nome": "Alergias e Intolerâncias",
+      "icone": "",
+      "subtitulo": "Segurança Alimentar",
+      "descricao": "Teste se você sabe identificar glúten, leite e ovo nos itens reais do nosso cardápio. Cada resposta vem com a explicação baseada nos ingredientes da casa.",
+      "tipo": "quiz",
+      "cor": "wine",
+      "niveis": [
+        {"min": 5, "titulo": "Guardião da Segurança Alimentar", "emoji": "", "msg": "Você sabe exatamente o que tem em cada item. Pode pedir tranquilo - e ajudar os colegas!"},
+        {"min": 3, "titulo": "Alergista da Cantina", "emoji": "", "msg": "Você acerta a maioria. Revise os erros abaixo e ficará 100% seguro."},
+        {"min": 0, "titulo": "Aprendiz de Cozinha", "emoji": "", "msg": "Vale a pena reler as explicações - conhecer os ingredientes deixa o intervalo mais seguro."}
+      ],
+      "alergiasCobertas": ["gluten", "leite", "ovo"],
+      "perguntas": [
+        {
+          "id": "a1",
+          "pergunta": "Um aluno com alergia a OVO quer comer um lanche rápido. Qual opção do nosso cardápio NÃO leva ovo na receita padrão?",
+          "opcoes": [
+            {"texto": "Pão Com Ovo", "correta": false},
+            {"texto": "X-Egg", "correta": false},
+            {"texto": "X-Salada Egg", "correta": false},
+            {"texto": "Hambúrguer", "correta": true}
+          ],
+          "explicacao": "O Hambúrguer (R$ 14,00) leva apenas pão e hambúrguer - alérgeno: glúten. Já o Pão Com Ovo, o X-Egg e o X-Salada Egg todos contêm OVO (alergia: ovo)."
+        },
+        {
+          "id": "a2",
+          "pergunta": "Quais pratos comerciais (Refeições) contêm GLÚTEN no preparo?",
+          "opcoes": [
+            {"texto": "Apenas o Filé de Frango à Parmegiana (é empanado)", "correta": true},
+            {"texto": "Todos os pratos feitos levam glúten", "correta": false},
+            {"texto": "Nenhum - só arroz e feijão", "correta": false},
+            {"texto": "Bisteca e Contratê", "correta": false}
+          ],
+          "explicacao": "Só o Parmegiana (R$ 28,00) é empanado com farinha → glúten (também leva leite e ovo). Os demais pratos (Bisteca, Calabresa Defumada, Contratê, Filé de Frango, Linguiça Toscana, Omelete, Strogonoff) não têm glúten cadastrado."
+        },
+        {
+          "id": "a3",
+          "pergunta": "Alguém com intolerância à LACTOSE (leite) quer um lanche. Qual é a mais segura?",
+          "opcoes": [
+            {"texto": "X-Burguer", "correta": false},
+            {"texto": "Filé de Frango", "correta": true},
+            {"texto": "Pão c/ Manteiga", "correta": false},
+            {"texto": "Misto Quente", "correta": false}
+          ],
+          "explicacao": "O Filé de Frango (R$ 17,00) leva só pão + frango (alérgeno: glúten). Os outros têm queijo (X-Burguer, Misto Quente) ou manteiga (Pão c/ Manteiga) - todos derivados do LEITE."
+        },
+        {
+          "id": "a4",
+          "pergunta": "O Prato Feito - Amigão (R$ 16,50) contém qual alérgeno?",
+          "opcoes": [
+            {"texto": "Glúten", "correta": false},
+            {"texto": "Leite", "correta": false},
+            {"texto": "Ovo", "correta": true},
+            {"texto": "Nenhum - é só arroz e feijão", "correta": false}
+          ],
+          "explicacao": "O Amigão leva OVO frito por cima (alergia: ovo). Arroz e feijão não têm alérgenos cadastrados - o ovo é o ponto de atenção."
+        },
+        {
+          "id": "a5",
+          "pergunta": "Qual item do cardápio é livre dos 3 alérgenos cadastrados (glúten, leite E ovo)?",
+          "opcoes": [
+            {"texto": "Bisteca", "correta": true},
+            {"texto": "Hambúrguer", "correta": false},
+            {"texto": "X-Salada", "correta": false},
+            {"texto": "Pão Com Ovo", "correta": false}
+          ],
+          "explicacao": "A Bisteca (R$ 28,00) não tem alérgenos cadastrados - acompanha arroz, feijão, batata frita e salada. O mesmo vale pra Calabresa Defumada, Contratê, Filé de Frango e Linguiça Toscana. Já Hambúrguer (glúten), X-Salada (glúten+leite) e Pão Com Ovo (glúten+ovo) têm restrições."
+        }
+      ]
+    },
+    {
+      "id": "pedido",
+      "nome": "Descubra seu Pedido Ideal",
+      "icone": "",
+      "subtitulo": "Perfil de Fome",
+      "descricao": "Responda 4 perguntas rápidas sobre estilo, fome, orçamento e proteína - e a gente recomenda um prato real do cardápio, pronto pra adicionar ao seu pedido.",
+      "tipo": "perfil",
+      "cor": "brick",
+      "perguntas": [
+        {
+          "id": "p1",
+          "pergunta": "Qual estilo de refeição você está afim hoje?",
+          "opcoes": [
+            {"texto": " Prato comercial completo (arroz, feijão, carne, salada)", "pontos": {"r01": 3, "r02": 3, "r03": 3, "r04": 3, "r05": 3, "r06": 3, "r07": 3, "r08": 3, "r09": 3}},
+            {"texto": " Lanche prensado / na chapa", "pontos": {"l01": 3, "l02": 3, "l03": 3, "l04": 3, "l21": 2, "l22": 2, "l23": 2, "l24": 2}},
+            {"texto": " Hambúrguer suculento", "pontos": {"l06": 3, "l07": 3, "l08": 3, "l09": 3, "l10": 3, "l11": 3}},
+            {"texto": " Algo leve e rápido (pegar e voltar pra aula)", "pontos": {"l21": 3, "l24": 3, "l25": 3, "l22": 2, "l06": 2}}
+          ]
+        },
+        {
+          "id": "p2",
+          "pergunta": "Qual o seu nível de fome agora?",
+          "opcoes": [
+            {"texto": " Leve - só vou beliscar", "pontos": {"l21": 2, "l24": 2, "l25": 2, "l22": 2, "l06": 1}},
+            {"texto": " Média - como direitinho", "pontos": {"l03": 2, "l07": 2, "l09": 2, "l15": 2, "l19": 2, "r01": 2}},
+            {"texto": " Muita - tô com fome de leão!", "pontos": {"r02": 3, "r04": 3, "r05": 3, "r09": 3, "l10": 3, "l11": 3}}
+          ]
+        },
+        {
+          "id": "p3",
+          "pergunta": "Qual o seu orçamento pra hoje?",
+          "opcoes": [
+            {"texto": " Até R$ 18,00", "orcMax": 18},
+            {"texto": " Até R$ 28,00", "orcMax": 28},
+            {"texto": " Sem limite - quero o melhor!", "orcMax": 999}
+          ]
+        },
+        {
+          "id": "p4",
+          "pergunta": "Qual proteína / sabor você prefere?",
+          "opcoes": [
+            {"texto": " Frango", "pontos": {"l15": 3, "l16": 3, "l17": 3, "r05": 3}},
+            {"texto": " Boi (contrafilé / bisteca / rosbife)", "pontos": {"r02": 3, "r04": 3, "l04": 2}},
+            {"texto": " Calabresa", "pontos": {"l18": 3, "l19": 3, "l20": 3, "r03": 3}},
+            {"texto": " Ovo", "pontos": {"l25": 3, "l26": 3, "l08": 2, "l10": 2, "r01": 2, "r07": 3}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desafio",
+      "nome": "Desafio da Cantina SENAI",
+      "icone": "",
+      "subtitulo": "Conhecimentos Gerais e Nutrição",
+      "descricao": "Ingredientes dos lanches clássicos da casa (Bauru, Americano, X-Salada Egg), combinações equilibradas e boas práticas na hora de pedir.",
+      "tipo": "quiz",
+      "cor": "forest",
+      "niveis": [
+        {"min": 5, "titulo": "Expert da Cantina", "emoji": "", "msg": "Você conhece a casa como ninguém! Sabe os ingredientes, as combinações e a forma certa de pedir."},
+        {"min": 3, "titulo": "Explorador do Cardápio", "emoji": "", "msg": "Você já conhece bastante. Reveja os erros e vire um Expert!"},
+        {"min": 0, "titulo": "Novato Curioso", "emoji": "", "msg": "Bom começo! Reler as explicações vai te deixar afiado no próximo intervalo."}
+      ],
+      "perguntas": [
+        {
+          "id": "d1",
+          "pergunta": "Quais ingredientes compõem o Bauru da casa?",
+          "opcoes": [
+            {"texto": "Rosbife, queijo derretido, tomate e pepino em conserva", "correta": true},
+            {"texto": "Presunto, queijo e ovo", "correta": false},
+            {"texto": "Hambúrguer e queijo", "correta": false},
+            {"texto": "Calabresa e queijo", "correta": false}
+          ],
+          "explicacao": "O Bauru (R$ 18,00) é pão francês quentinho com rosbife suculento, queijo derretido, tomate e pepino em conserva - o autêntico Bauru. 'Presunto, queijo e ovo' é o Americano; 'Hambúrguer e queijo' é o X-Burguer."
+        },
+        {
+          "id": "d2",
+          "pergunta": "O que torna o X-Salada Egg diferente do X-Salada?",
+          "opcoes": [
+            {"texto": "Leva ovo frito de gema macia (além dos ingredientes do X-Salada)", "correta": true},
+            {"texto": "É maior, mas sem queijo", "correta": false},
+            {"texto": "Tem bacon crocante", "correta": false},
+            {"texto": "Vem no pão brioche sem alface", "correta": false}
+          ],
+          "explicacao": "O X-Salada Egg (R$ 22,00) adiciona ovo frito de gema macia ao X-Salada (R$ 20,00) - por isso custa R$ 2,00 a mais e passa a conter ovo (alergia: ovo). Bacon é o diferencial do X-Bacon."
+        },
+        {
+          "id": "d3",
+          "pergunta": "Uma refeição equilibrada na cantina combina quais grupos?",
+          "opcoes": [
+            {"texto": "Proteína + carboidrato + salada", "correta": true},
+            {"texto": "Apenas carboidrato (pão e arroz)", "correta": false},
+            {"texto": "Apenas proteína (carne e ovo)", "correta": false},
+            {"texto": "Apenas salada", "correta": false}
+          ],
+          "explicacao": "Os pratos feitos (Bisteca, Filé de Frango, Contratê...) trazem proteína (carne/ovo) + carboidrato (arroz, feijão, batata) + salada fresca - uma combinação equilibrada que sustenta até a próxima aula."
+        },
+        {
+          "id": "d4",
+          "pergunta": "Você tem alergia a ovo. Ao fazer seu pedido, o ideal é:",
+          "opcoes": [
+            {"texto": "Usar o campo 'Observação' para avisar a cozinha da restrição", "correta": true},
+            {"texto": "Não dizer nada e pedir qualquer coisa", "correta": false},
+            {"texto": "Pedir mesmo assim e deixar o ovo no prato", "correta": false},
+            {"texto": "Só escolher item sem ovo e não avisar", "correta": false}
+          ],
+          "explicacao": "Sempre use o campo 'Observação' de cada item (ou do carrinho) para registrar restrições. A cozinha vê o aviso junto ao pedido e pode adaptar - é o caminho mais seguro, mesmo quando você já escolheu um item sem ovo."
+        },
+        {
+          "id": "d5",
+          "pergunta": "Qual prato da cantina é EMPANADO e, por isso, contém glúten?",
+          "opcoes": [
+            {"texto": "Filé de Frango à Parmegiana", "correta": true},
+            {"texto": "Bisteca", "correta": false},
+            {"texto": "Omelete", "correta": false},
+            {"texto": "Strogonoff de Frango", "correta": false}
+          ],
+          "explicacao": "O Parmegiana (R$ 28,00) é empanado com farinha (glúten), coberto com molho de tomate e queijo mussarela (leite) - é o único prato feito com glúten. Bisteca, Omelete e Strogonoff não têm glúten cadastrado."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Manual Técnico — Cantina SENAI App &amp; PWA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: 210mm 297mm; margin: 0; }
+:root{
+  --cream:#F5F1EC; --cream-2:#EFE7DF; --blush:#E8CFC9; --blush-2:#EAD9D3;
+  --rose:#A9746B; --rose-dark:#8B5E55; --ink:#4A4440; --ink-soft:#6B625C;
+  --white:#FFFFFF; --tan:#D9C7B8; --code-bg:#FBF7F4; --line:#E2D6CE;
+  --wine:#6B1220; --gold:#D9A441;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:210mm;background:var(--cream);
+  font-family:'Montserrat',sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.62;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@media screen{
+  html{height:auto;display:flex;justify-content:center;background:#d9d2cb;}
+  body{margin:18px auto;box-shadow:0 8px 40px rgba(0,0,0,.18);}
+}
+/* ===== Capa ===== */
+.cover{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;
+  background:linear-gradient(170deg,#F5F1EC 0%,#EFE3DA 60%,#E8CFC9 100%);}
+.cover .arc-top{position:absolute;top:0;left:0;width:210mm;height:75mm;border-radius:0 0 50% 50% / 0 0 100% 100%;background:rgba(232,207,201,.5);}
+.cover .arc-bot{position:absolute;bottom:0;left:0;width:210mm;height:90mm;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:rgba(169,116,107,.14);}
+.cover .sparkle{position:absolute;color:var(--rose);font-size:14pt;}
+.cover .tag{position:absolute;top:20mm;left:0;right:0;text-align:center;letter-spacing:.34em;font-size:9pt;font-weight:600;color:var(--rose);text-transform:uppercase;}
+.cover .center{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);text-align:center;padding:0 26mm;}
+.cover h1{font-family:'Playfair Display',serif;font-weight:900;font-size:56pt;line-height:.96;color:var(--rose-dark);margin:6mm 0 0;letter-spacing:-.5pt;}
+.cover h1 em{font-style:italic;font-weight:600;color:var(--rose);}
+.cover .sub{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:15pt;color:var(--ink);margin-top:6mm;letter-spacing:.2pt;}
+.cover .divider{width:42mm;height:1.2pt;background:var(--rose);margin:8mm auto;opacity:.7;}
+.cover .meta{font-size:9pt;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;}
+.cover .edition{position:absolute;bottom:22mm;left:0;right:0;text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:10.5pt;color:var(--rose);}
+.cover .badge{position:absolute;top:28mm;right:24mm;width:34mm;height:34mm;border-radius:50%;background:var(--rose);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:10pt;text-align:center;line-height:1.15;box-shadow:0 3mm 8mm rgba(139,94,85,.25);}
+.cover .badge span{font-size:7pt;letter-spacing:.18em;font-weight:600;opacity:.9;}
+/* ===== Conteúdo ===== */
+.main{padding:18mm 22mm 14mm 22mm;}
+.chapter{break-inside:auto;}
+.chapter-header{break-after:avoid;break-inside:avoid;margin-top:14mm;display:flex;align-items:center;gap:7mm;}
+.chapter:first-of-type .chapter-header{margin-top:0;}
+.num{flex:0 0 auto;width:16mm;height:16mm;border-radius:50%;background:var(--blush);color:var(--rose-dark);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:16pt;}
+.ch-title{font-family:'Playfair Display',serif;font-weight:700;font-size:21pt;color:var(--rose-dark);line-height:1.1;}
+.ch-kicker{font-size:8pt;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:1mm;}
+.divider{height:1pt;background:var(--line);margin:5mm 0 6mm;}
+h3{font-family:'Playfair Display',serif;font-weight:600;font-size:13.5pt;color:var(--rose-dark);margin:7mm 0 2.5mm;break-after:avoid;}
+h4{font-family:'Montserrat',sans-serif;font-weight:700;font-size:10.5pt;color:var(--ink);margin:5mm 0 2mm;letter-spacing:.04em;text-transform:uppercase;break-after:avoid;}
+p{margin:0 0 3.2mm;}
+p.lead{font-family:'Playfair Display',serif;font-style:italic;font-size:12pt;color:var(--ink);margin-bottom:5mm;}
+strong{color:var(--rose-dark);font-weight:600;}
+ul,ol{margin:0 0 4mm;padding-left:6mm;}
+li{margin-bottom:1.6mm;}
+li::marker{color:var(--rose);}
+code.inline{font-family:'Liberation Mono','DejaVu Sans Mono',monospace;font-size:8.6pt;background:var(--blush-2);color:var(--rose-dark);padding:.4mm 1.2mm;border-radius:2pt;}
+pre{break-inside:avoid;margin:0 0 5mm;background:var(--code-bg);border-left:3pt solid var(--rose);border-radius:0 5pt 5pt 0;padding:4mm 5mm;font-family:'Liberation Mono','DejaVu Sans Mono',monospace;font-size:8pt;line-height:1.5;color:var(--ink);overflow:hidden;white-space:pre-wrap;word-wrap:break-word;}
+pre .c{color:#9a8b83;}
+pre .k{color:var(--rose-dark);font-weight:600;}
+.callout{break-inside:avoid;background:var(--blush);border-radius:8pt;padding:4mm 5mm;margin:0 0 5mm;}
+.callout .lab{font-size:8pt;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--rose-dark);margin-bottom:1.5mm;}
+.callout p{margin:0;font-size:9.8pt;color:var(--ink);}
+.callout.q{background:var(--white);border:1pt solid var(--blush);}
+table{break-inside:avoid;width:100%;border-collapse:collapse;margin:0 0 5mm;font-size:9pt;}
+th,td{text-align:left;padding:2.2mm 3mm;border-bottom:.6pt solid var(--line);vertical-align:top;}
+th{background:var(--blush-2);color:var(--rose-dark);font-weight:700;font-size:8.4pt;letter-spacing:.04em;text-transform:uppercase;}
+td code{font-family:'Liberation Mono',monospace;font-size:8.4pt;color:var(--rose-dark);}
+.toc{background:var(--white);border-radius:10pt;padding:9mm 11mm;break-inside:avoid;}
+.toc h2{font-family:'Playfair Display',serif;font-weight:700;font-size:20pt;color:var(--rose-dark);margin:0 0 5mm;text-align:center;}
+.toc .row{display:flex;align-items:baseline;border-bottom:.6pt dotted var(--line);padding:2.4mm 0;font-size:10pt;}
+.toc .n{color:var(--rose);font-family:'Playfair Display',serif;font-weight:700;width:10mm;}
+.toc .t{flex:1;color:var(--ink);}
+.toc .p{color:var(--ink-soft);font-size:9pt;}
+.ending{width:210mm;height:297mm;position:relative;overflow:hidden;break-before:page;
+  background:linear-gradient(170deg,#E8CFC9 0%,#EAD9D3 55%,#F5F1EC 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30mm;}
+.ending .arc{position:absolute;top:0;left:0;width:210mm;height:70mm;border-radius:0 0 50% 50% / 0 0 100% 100%;background:rgba(245,241,236,.55);}
+.ending .big{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:30pt;color:var(--rose-dark);line-height:1.2;position:relative;}
+.ending .sm{margin-top:8mm;font-size:10pt;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);position:relative;}
+.ending .quote{margin-top:14mm;font-family:'Playfair Display',serif;font-size:46pt;color:var(--rose);line-height:0;position:relative;}
+.page-break{break-before:page;}
+.steps{counter-reset:passo;list-style:none;padding-left:0;}
+.steps li{counter-increment:passo;position:relative;padding-left:12mm;margin-bottom:3mm;}
+.steps li::before{content:counter(passo);position:absolute;left:0;top:-.5mm;width:8mm;height:8mm;border-radius:50%;background:var(--rose);color:#fff;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;}
+</style>
+</head>
+<body>
+
+<!-- ============ CAPA ============ -->
+<div class="cover">
+  <div class="arc-top"></div>
+  <div class="arc-bot"></div>
+  <div class="sparkle" style="top:46mm;left:20mm;">&#10022;</div>
+  <div class="sparkle" style="top:60mm;right:30mm;font-size:10pt;">&#10022;</div>
+  <div class="badge">PWA<span>OFFLINE</span></div>
+  <div class="tag">Manual Técnico &middot; Documentação do Código</div>
+  <div class="center">
+    <h1>Cantina <em>SENAI</em></h1>
+    <div class="divider"></div>
+    <div class="sub">App Web Progressivo — Código, Estrutura<br>Perfil, Pontos e Instalação Offline</div>
+    <div class="meta" style="margin-top:9mm;">HTML &middot; CSS &middot; JavaScript &middot; JSON &middot; PWA</div>
+  </div>
+  <div class="edition">Edição 2026 &middot; Versão do cache v47</div>
+</div>
+
+<!-- ============ CONTEÚDO ============ -->
+<div class="main">
+
+<!-- SUMÁRIO -->
+<div class="toc">
+  <h2>Sumário</h2>
+  <div class="row"><span class="n">01</span><span class="t">Visão geral do projeto e arquitetura</span><span class="p">cap. 1</span></div>
+  <div class="row"><span class="n">02</span><span class="t">HTML — o que foi usado e como foi utilizado</span><span class="p">cap. 2</span></div>
+  <div class="row"><span class="n">03</span><span class="t">CSS — tipografia, cores, cards e animações</span><span class="p">cap. 3</span></div>
+  <div class="row"><span class="n">04</span><span class="t">JavaScript — app.js por dentro (pontos, perfil, jogos, pagamento)</span><span class="p">cap. 4</span></div>
+  <div class="row"><span class="n">05</span><span class="t">Dados — arquivos JSON (cardápio, usuários, jogos, quiz)</span><span class="p">cap. 5</span></div>
+  <div class="row"><span class="n">06</span><span class="t">PWA — manifest.json e service worker (sw.js)</span><span class="p">cap. 6</span></div>
+  <div class="row"><span class="n">07</span><span class="t">Passo a passo: instalar e usar offline (celular e computador)</span><span class="p">cap. 7</span></div>
+  <div class="row"><span class="n">08</span><span class="t">Administradores, manutenção e perguntas frequentes</span><span class="p">cap. 8</span></div>
+</div>
+
+<!-- CAP 1 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="num">01</div>
+    <div>
+      <div class="ch-kicker">Capítulo um</div>
+      <div class="ch-title">Visão geral e arquitetura</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <p class="lead">O Cantina SENAI é um aplicativo web progressivo (PWA) feito para o dia a dia da cantina: cardápio com fotos reais, pedidos sem fila, sistema de pontos com desconto, mini jogos, quiz educativo, perfil do usuário e pagamento por PIX, cartão de crédito ou débito.</p>
+
+  <h3>1.1 O que é um PWA e por que ele foi escolhido</h3>
+  <p>Um <strong>PWA (Progressive Web App)</strong> é um site construído com HTML, CSS e JavaScript que, graças a dois arquivos especiais — o <code class="inline">manifest.json</code> e o <code class="inline">sw.js</code> —, passa a se comportar como um aplicativo: pode ser instalado na tela inicial do celular ou no computador, abre em janela própria, carrega em poucos segundos e continua funcionando <strong>sem internet</strong>.</p>
+  <p>A vantagem para a escola é enorme: não é preciso publicar na Play Store nem na App Store para começar, o mesmo código roda em Android, iPhone, Windows e Mac, e qualquer atualização chega a todos os aparelhos assim que o site é atualizado.</p>
+
+  <div class="callout">
+    <div class="lab">Ideia central</div>
+    <p>Um único projeto estático — sem etapa de compilação — servido por qualquer hospedagem simples. O navegador baixa os arquivos uma vez, guarda tudo em um <em>cache</em> local e depois abre o app direto do aparelho.</p>
+  </div>
+
+  <h3>1.2 Estrutura de pastas</h3>
+  <p>Todos os arquivos vivem na pasta <code class="inline">public/</code>, exatamente como são entregues ao navegador:</p>
+  <pre>cantina-senai/
+├── index.html              <span class="c"># página principal do app</span>
+├── ajuda.html              <span class="c"># Central de Ajuda (FAQ + instalação)</span>
+├── campanha.html           <span class="c"># campanha "Sem Fila"</span>
+├── manual-cantina-senai.html <span class="c"># este manual (versão web)</span>
+├── manifest.json           <span class="c"># identidade do PWA (nome, ícones, cores)</span>
+├── sw.js                   <span class="c"># Service Worker (funciona offline)</span>
+├── app.js                  <span class="c"># toda a lógica do app</span>
+├── animata.css             <span class="c"># animações reutilizáveis</span>
+├── dados/
+│   ├── cardapio.json       <span class="c"># itens, preços, fotos, alérgenos</span>
+│   ├── usuarios.json       <span class="c"># contas e papéis + admins autorizados</span>
+│   ├── quiz.json           <span class="c"># 3 modos do quiz</span>
+│   └── jogos.json          <span class="c"># 4 mini jogos e condições</span>
+├── fontes/
+│   ├── CreatoDisplay-Regular.woff
+│   ├── CreatoDisplay-Medium.woff
+│   ├── CreatoDisplay-Bold.woff
+│   └── CreatoDisplay-ExtraBold.woff
+├── icones/                 <span class="c"># ícones do app (192, 512, maskable...)</span>
+└── img/                    <span class="c"># 32 fotos reais + mascote Juninho</span></pre>
+
+  <h3>1.3 As camadas do sistema</h3>
+  <table>
+    <thead><tr><th>Camada</th><th>Tecnologia</th><th>Responsabilidade</th></tr></thead>
+    <tbody>
+      <tr><td>Estrutura</td><td>HTML5</td><td>Telas, modais, formulários e acessibilidade</td></tr>
+      <tr><td>Visual</td><td>CSS nativo + Tailwind CSS (CDN)</td><td>Cores, tipografia, glassmorphism, animações</td></tr>
+      <tr><td>Comportamento</td><td>JavaScript + jQuery 3.7.1</td><td>Estado do app, jogos, pontos, cadastro, pagamento</td></tr>
+      <tr><td>Conteúdo</td><td>JSON + <code>window.*_FALLBACK</code></td><td>Cardápio, usuários, quiz e jogos (com cópia offline)</td></tr>
+      <tr><td>Persistência</td><td>localStorage</td><td>Pontos, perfil, foto, pedidos, sessão, recordes</td></tr>
+      <tr><td>Offline</td><td>Service Worker + Manifest</td><td>Cache de arquivos e instalação como app</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.4 Fluxo de funcionamento</h3>
+  <p>Quando a pessoa abre o app, acontecem quatro etapas em sequência:</p>
+  <ol class="steps">
+    <li>O navegador carrega <code class="inline">index.html</code>, que já traz o CSS, as fontes e os dados de reserva embutidos.</li>
+    <li>O <code class="inline">app.js</code> tenta buscar os arquivos de <code class="inline">dados/</code>. Se algum falhar, usa a cópia guardada no aparelho ou o fallback embutido no HTML — o app nunca fica em branco.</li>
+    <li>O estado é hidratado do <code class="inline">localStorage</code>: sessão, pontos, foto de perfil, pedidos e recordes.</li>
+    <li>O <code class="inline">sw.js</code> assume o controle e passa a servir tudo do cache, permitindo uso em modo avião.</li>
+  </ol>
+
+  <div class="callout q">
+    <div class="lab">Ponto importante</div>
+    <p>Cada conjunto de dados é carregado de forma independente. Um arquivo problemático derruba apenas a si mesmo — os mini jogos, o quiz e o cardápio continuam funcionando normalmente.</p>
+  </div>
+</div>
+
+<!-- CAP 2 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="num">02</div>
+    <div>
+      <div class="ch-kicker">Capítulo dois</div>
+      <div class="ch-title">HTML — o que foi usado e como</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <p class="lead">O HTML é a planta do app: define onde ficam a navegação, o cardápio, a área de cadastro, a aba de perfil e todos os modais. Nada é criado por um framework — tudo é HTML5 puro, com classes utilitárias do Tailwind para agilizar o layout.</p>
+
+  <h3>2.1 Esqueleto do documento</h3>
+  <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+  &lt;meta name="theme-color" content="#6B1220" /&gt;
+  &lt;link rel="manifest" href="manifest.json" /&gt;
+  &lt;title&gt;Cantina SENAI — Pratos &amp;amp; Lanches&lt;/title&gt;
+&lt;/head&gt;
+&lt;body class="font-sans antialiased"&gt;
+  ...
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  <p>A meta <code class="inline">viewport</code> garante que o layout se adapte ao celular. A <code class="inline">theme-color</code> pinta a barra do navegador no tom vinho da marca. O <code class="inline">link rel="manifest"</code> é o que permite instalar o app.</p>
+
+  <h3>2.2 Barra de navegação e menu mobile</h3>
+  <pre>&lt;header class="sticky top-0 z-40 px-3 sm:px-4 pt-3"&gt;
+  &lt;nav class="max-w-6xl mx-auto bg-white/95 backdrop-blur rounded-full shadow-soft"&gt;
+    &lt;a href="#hero"&gt;&lt;img src="icones/logo-64.png" alt="Logo" /&gt;&lt;/a&gt;
+    &lt;div class="hidden md:flex"&gt;
+      &lt;a href="#cardapio" data-nav="cardapio"&gt;Cardápio&lt;/a&gt;
+      &lt;a href="#mini-jogos" data-nav="mini-jogos"&gt;Jogos&lt;/a&gt;
+      &lt;a href="#area-cadastro" id="nav-link-conta"&gt;Cadastro&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;button id="btn-nav-perfil"&gt;Perfil / Entrar&lt;/button&gt;
+    &lt;button id="btn-carrinho"&gt;...&lt;/button&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</pre>
+  <p>O botão <code class="inline">#btn-nav-perfil</code> é o atalho para a aba de perfil: mostra o avatar e o <code class="inline">@usuario</code> quando há alguém logado e vira <em>“Perfil / Entrar”</em> quando não há. O rótulo <code class="inline">#nav-link-conta</code> troca entre <strong>Cadastro</strong> e <strong>Meu Perfil</strong> automaticamente.</p>
+
+  <h3>2.3 Cardápio: grid de produtos</h3>
+  <pre>&lt;section id="cardapio"&gt;
+  &lt;div id="filtros"&gt;&lt;/div&gt;
+  &lt;div id="grid-produtos"
+       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"&gt;&lt;/div&gt;
+&lt;/section&gt;</pre>
+  <p>O grid é preenchido pelo JavaScript. Cada card é um <code class="inline">&lt;article&gt;</code> com foto real, nome, descrição, alérgenos, status de disponibilidade, preço e botão <em>+ Pedir</em>:</p>
+  <pre>&lt;article class="card-hover bg-cream-light rounded-xl border border-cream-sand"&gt;
+  &lt;div class="relative h-36 overflow-hidden"&gt;
+    &lt;img src="img/queijo-quente.jpg" alt="Queijo Quente" /&gt;
+    &lt;span class="absolute top-2 left-2"&gt;Lanches&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="p-3.5"&gt;
+    &lt;h3 class="font-food font-bold text-[17px]"&gt;Queijo Quente&lt;/h3&gt;
+    &lt;p class="text-xs text-ink-soft"&gt;Pão na chapa com queijo derretido.&lt;/p&gt;
+    &lt;span class="font-food font-bold text-wine text-lg"&gt;R$ 18,00&lt;/span&gt;
+    &lt;button class="btn-add"&gt;+ Pedir&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</pre>
+  <div class="callout">
+    <div class="lab">Detalhe de tipografia</div>
+    <p>A classe <code class="inline">font-food</code> aplica a fonte <strong>Creato Display</strong> nos títulos dos alimentos e no preço. É ela que dá o ar limpo e geométrico aos cards, enquanto os grandes títulos da página seguem na Magic Retro.</p>
+  </div>
+
+  <h3>2.4 Área de Cadastro (glassmorphism nas cores do site)</h3>
+  <p>A antiga seção de “Áreas de Acesso” foi substituída por uma única <strong>Área de Cadastro</strong>, com fundo vinho degradê e um cartão translúcido (glassmorphism) em creme e dourado. Ela contém:</p>
+  <ul>
+    <li>Coluna esquerda com explicação, bônus de <strong>+500 pts</strong>, regras de desconto e os botões <em>“Já tenho conta”</em> e <em>“Acesso exclusivo: Administradores”</em>.</li>
+    <li>Coluna direita com o formulário: nome completo, ano de nascimento, nome de usuário, e-mail, senha, localização (com botão de GPS) e categoria <strong>Aluno</strong> ou <strong>Funcionário do SENAI</strong>.</li>
+    <li>Pergunta condicional <strong>“Cantina ou outra área?”</strong>, que só aparece para funcionários, com atalhos e campo de resposta.</li>
+  </ul>
+  <pre>&lt;form id="form-cadastro-inline"&gt;
+  &lt;input id="cad-in-nome" placeholder="Digite seu nome completo" required /&gt;
+  &lt;input id="cad-in-ano" type="number" min="1920" max="2022" required /&gt;
+  &lt;input id="cad-in-localizacao" required /&gt;
+  &lt;button id="btn-cad-in-detectar-loc"&gt;Reconhecer local (GPS)&lt;/button&gt;
+
+  &lt;input type="radio" name="cad-in-cat" id="cad-in-cat-aluno" value="aluno" checked /&gt;
+  &lt;label for="cad-in-cat-aluno"&gt;Aluno&lt;/label&gt;
+  &lt;input type="radio" name="cad-in-cat" id="cad-in-cat-func" value="funcionario" /&gt;
+  &lt;label for="cad-in-cat-func"&gt;Funcionário do SENAI&lt;/label&gt;
+
+  &lt;div id="cad-in-func-extra" class="hidden"&gt;
+    &lt;label&gt;Cantina ou outra área?&lt;/label&gt;
+    &lt;button data-area-preset="Cantina"&gt;Cantina&lt;/button&gt;
+    &lt;button data-area-preset="Outra área"&gt;Outra área&lt;/button&gt;
+    &lt;input id="cad-in-area-q" /&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</pre>
+
+  <h3>2.5 Aba de Perfil do Usuário</h3>
+  <p>Depois do cadastro, o bloco de cadastro desaparece e surge o painel com duas abas: <strong>Meu Perfil</strong> (aberta por padrão) e <strong>Meus Pedidos &amp; Painel</strong>. A aba de perfil traz:</p>
+  <pre>&lt;div id="painel-logado"&gt;
+  &lt;div class="bg-wine text-cream-light"&gt;
+    &lt;div id="painel-avatar-wrap"&gt;&lt;/div&gt;
+    &lt;div id="painel-titulo"&gt;Meu Perfil&lt;/div&gt;
+    &lt;div id="painel-usuario"&gt;@usuario&lt;/div&gt;
+    &lt;button class="btn-painel-aba" data-aba="perfil"&gt;Meu Perfil&lt;/button&gt;
+    &lt;button class="btn-painel-aba" data-aba="principal"&gt;Meus Pedidos &amp;amp; Painel&lt;/button&gt;
+    &lt;button id="btn-logout"&gt;Sair da conta&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id="painel-conteudo"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+  <p>Dentro da aba há o cartão do avatar com <em>Trocar foto</em> e <em>Remover</em>, o formulário de nome de usuário, os dados pessoais (somente leitura) e a carteira de pontos com barra de progresso e extrato.</p>
+
+  <h3>2.6 Modais</h3>
+  <p>Todo o app funciona em uma única página; as janelas são <code class="inline">&lt;div&gt;</code> fixas, escondidas com a classe <code class="inline">hidden</code> e abertas por JavaScript:</p>
+  <table>
+    <thead><tr><th>Modal</th><th>ID</th><th>Função</th></tr></thead>
+    <tbody>
+      <tr><td>Cadastro</td><td><code>#modal-cadastro</code></td><td>Cadastro rápido em janela glassmorphism</td></tr>
+      <tr><td>Cadastro Admin</td><td><code>#modal-cadastro-admin</code></td><td>Senha exclusiva dos 6 criadores</td></tr>
+      <tr><td>Login</td><td><code>#modal-login</code></td><td>Entrada de usuários e administradores</td></tr>
+      <tr><td>Perfil</td><td><code>#modal-perfil</code></td><td>Resumo rápido do perfil e saída da conta</td></tr>
+      <tr><td>Carrinho</td><td><code>#modal-carrinho</code></td><td>Itens, descontos e pagamento</td></tr>
+      <tr><td>Memória</td><td><code>#modal-memoria</code></td><td>Jogo da memória com dificuldades</td></tr>
+      <tr><td>Relâmpago</td><td><code>#modal-relampago</code></td><td>Desafio do atendente em 60 s</td></tr>
+      <tr><td>Monte o Combo</td><td><code>#modal-combo</code></td><td>Novo jogo de montar combos</td></tr>
+      <tr><td>Giro da Sorte</td><td><code>#modal-giro</code></td><td>Roleta diária de pontos</td></tr>
+      <tr><td>Guia offline</td><td><code>#modal-instalar-guia</code></td><td>Passo a passo de instalação</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.7 Dados de reserva embutidos</h3>
+  <p>No fim do HTML ficam quatro variáveis globais com uma cópia completa dos dados. Elas garantem que o app abra até quando for aberto por duplo clique (<code class="inline">file://</code>) ou sem internet:</p>
+  <pre>&lt;script&gt;
+  window.CARDAPIO_FALLBACK  = { categorias: [...], itens: [...] };
+  window.QUIZ_FALLBACK      = { modos: [...] };
+  window.JOGOS_FALLBACK     = { jogos: [...], condicoes: [...] };
+  window.USUARIOS_FALLBACK  = { usuarios: [...], administradoresAutorizados: [...] };
+&lt;/script&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;</pre>
+</div>
+
+<!-- CAP 3 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="num">03</div>
+    <div>
+      <div class="ch-kicker">Capítulo três</div>
+      <div class="ch-title">CSS — tipografia, cores e efeitos</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <p class="lead">O visual do app combina duas ferramentas: o Tailwind CSS, carregado por CDN e usado nas classes utilitárias do HTML, e um bloco de CSS próprio que define as cores da marca, as fontes, o vidro fosco do cadastro e as animações.</p>
+
+  <h3>3.1 Paleta de cores</h3>
+  <table>
+    <thead><tr><th>Cor</th><th>Hex</th><th>Onde é usada</th></tr></thead>
+    <tbody>
+      <tr><td>Vinho</td><td><code>#6B1220</code></td><td>Marca, botões principais, cabeçalhos de modal</td></tr>
+      <tr><td>Vinho escuro</td><td><code>#5C1A1B</code></td><td>Fundo do cadastro, rodapé</td></tr>
+      <tr><td>Vinho claro</td><td><code>#8E1F2F</code></td><td>Degradês, detalhes</td></tr>
+      <tr><td>Tijolo</td><td><code>#C0272D</code></td><td>Botão “Instalar App”, alertas</td></tr>
+      <tr><td>Creme</td><td><code>#FAF5E8</code></td><td>Fundo geral das páginas</td></tr>
+      <tr><td>Areia</td><td><code>#E8D5C4</code></td><td>Bordas de cards e divisores</td></tr>
+      <tr><td>Dourado</td><td><code>#D9A441</code></td><td>Destaques, bônus, roleta</td></tr>
+      <tr><td>Verde sálvia</td><td><code>#4A7C59</code></td><td>Sucesso, disponível, desconto ativo</td></tr>
+    </tbody>
+  </table>
+  <pre>tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: { DEFAULT: "#FAF5E8", light: "#FDFBF7", dark: "#F5F0E8", sand: "#E8D5C4" },
+        wine:  { DEFAULT: "#6B1220", dark: "#5C1A1B", light: "#8E1F2F" },
+        brick: "#C0272D",
+        sage:  { bg: "#E4F0E2", text: "#4A7C59" },
+        ink:   { DEFAULT: "#1C1917", soft: "#47423D" },
+        gold:  "#D9A441"
+      }
+    }
+  }
+};</pre>
+
+  <h3>3.2 As três fontes do projeto</h3>
+  <h4>Magic Retro — títulos de marca</h4>
+  <p>Fonte serifada retrô embutida em <strong>base64</strong> dentro do próprio HTML, na linha do <code class="inline">@font-face</code>. Por estar embutida, aparece igual em qualquer aparelho, mesmo offline. É usada apenas na logomarca, no título principal e nos títulos de seção.</p>
+  <h4>Creato Display — títulos dos alimentos e cards</h4>
+  <p>Fonte geométrica e limpa, carregada de arquivos locais em <code class="inline">fontes/</code> — sem depender de internet:</p>
+  <pre>@font-face { font-family: "Creato Display"; font-weight: 400;
+  src: url("fontes/CreatoDisplay-Regular.woff") format("woff"); }
+@font-face { font-family: "Creato Display"; font-weight: 500;
+  src: url("fontes/CreatoDisplay-Medium.woff") format("woff"); }
+@font-face { font-family: "Creato Display"; font-weight: 700;
+  src: url("fontes/CreatoDisplay-Bold.woff") format("woff"); }
+@font-face { font-family: "Creato Display"; font-weight: 800;
+  src: url("fontes/CreatoDisplay-ExtraBold.woff") format("woff"); }
+
+.font-food {
+  font-family: "Creato Display", "Creator Display", var(--font-small), sans-serif !important;
+  letter-spacing: -0.015em;
+}</pre>
+  <p>Os quatro pesos permitem títulos em negrito sem “engrossar” a fonte artificialmente. O <code class="inline">!important</code> garante que nenhuma regra genérica de <code class="inline">h3</code> sobrescreva a classe.</p>
+  <h4>Sans-serif do sistema — textos pequenos</h4>
+  <pre>:root {
+  --font-small: "Segoe UI", "Inter", system-ui, -apple-system,
+                BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body { font-family: var(--font-small); text-rendering: optimizeLegibility; }
+p, li, span, label, input, button, select, textarea, td, th, small {
+  font-family: var(--font-small);
+}</pre>
+  <p>A pilha começa pela fonte nativa de cada sistema (Segoe UI no Windows, San Francisco no iPhone/Mac, Roboto no Android). Isso deixa descrições, pedidos, botões e tabelas mais legíveis sem baixar nada.</p>
+
+  <h3>3.3 Glassmorphism do cadastro</h3>
+  <p>O efeito de vidro é feito com fundo semitransparente, desfoque e uma borda clara, agora nas cores do site:</p>
+  <pre>#modal-cadastro {
+  background: linear-gradient(155deg, #5C1A1B 0%, #6B1220 52%, #8E1F2F 100%);
+}
+.glass-card {
+  background: rgba(250,245,232,0.15);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(232,213,196,0.52);
+  border-radius: 26px;
+  box-shadow: 0 24px 60px -18px rgba(42,8,14,0.62),
+              inset 0 1px 0 rgba(255,255,255,0.42);
+}
+.glass-input:focus {
+  outline: none; border-color: #D9A441;
+  box-shadow: 0 0 0 3px rgba(217,164,65,0.28);
+}</pre>
+  <p>O <code class="inline">backdrop-filter</code> desfoca o que está atrás do cartão; o <code class="inline">saturate</code> intensifica as cores. O foco dourado nos campos indica onde a pessoa está digitando.</p>
+
+  <h3>3.4 Pills de categoria (Aluno / Funcionário)</h3>
+  <pre>.glass-cat input { position:absolute; opacity:0; width:0; height:0; }
+.glass-cat label {
+  flex:1; text-align:center; padding:12px 10px; border-radius:14px;
+  border:1.5px solid rgba(232,213,196,.5); color:#FAF5E8; cursor:pointer;
+}
+.glass-cat input:checked + label {
+  background: linear-gradient(135deg, #E7BC63, #D9A441);
+  color:#5C1A1B; border-color:#FAF5E8;
+}</pre>
+  <p>O seletor <code class="inline">input:checked + label</code> estiliza o rótulo irmão do botão marcado — técnica que mantém a acessibilidade do rádio nativo, mas com aparência de botão.</p>
+
+  <h3>3.5 Botões de pagamento</h3>
+  <pre>.pay-method input:checked + label {
+  border-color:#6B1220; background:#FAF5E8;
+  box-shadow: 0 0 0 3px rgba(107,18,32,0.18);
+}
+.pay-pix  { background:#32BCAD; color:#fff; }
+.pay-cred { background:#6B1220; color:#fff; }
+.pay-deb  { background:#1e3a2f; color:#fff; }</pre>
+  <p>Cada método tem um quadrado colorido com ícone SVG: verde-água para o PIX, vinho para o crédito e verde-floresta para o débito.</p>
+
+  <h3>3.6 Barra de progresso de pontos</h3>
+  <pre>.pontos-bar { height:12px; border-radius:9999px; background:#E8D5C4; overflow:hidden; position:relative; }
+.pontos-fill { height:100%; background:linear-gradient(90deg,#9BC53D,#2E9E5B); transition:width .5s ease; }
+.pontos-marco { position:absolute; top:-3px; width:4px; height:18px; background:#6B1220; }</pre>
+  <p>A barra vai de 0 a 50.000 pontos; os dois traços verticais marcam exatamente 20% (10.000 pts) e 100% (50.000 pts). A largura é calculada no JavaScript e aplicada em <code class="inline">style="width:..."</code>.</p>
+
+  <h3>3.7 Roleta em SVG</h3>
+  <p>A roleta do Giro da Sorte é um <code class="inline">&lt;svg&gt;</code> com oito setores de 45°, cada um com seu rótulo girado para ficar legível:</p>
+  <pre>&lt;div id="giro-roda" class="giro-roda"&gt;
+  &lt;svg viewBox="0 0 260 260"&gt;
+    &lt;g transform="translate(130,130)"&gt;
+      &lt;path d="M0,0 L0,-130 A130,130 0 0,1 91.92,-91.92 Z" fill="#9BC53D"/&gt;
+      &lt;text x="0" y="-82" transform="rotate(22.5)"&gt;+500&lt;/text&gt;
+      ...
+    &lt;/g&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;</pre>
+  <p>O CSS aplica a rotação com transição longa, o que produz o efeito de giro suave:</p>
+  <pre>.giro-roda {
+  width:264px; height:264px; border-radius:9999px; border:7px solid #6B1220;
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.21, 0.99);
+}</pre>
+
+  <h3>3.8 Animações</h3>
+  <table>
+    <thead><tr><th>Classe</th><th>Efeito</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td><code>.animata-fade-up</code></td><td>Surge subindo com fade</td><td>Cards ao carregar, feedbacks</td></tr>
+      <tr><td><code>.animata-scale</code></td><td>Cresce suavemente</td><td>Abertura de modais</td></tr>
+      <tr><td><code>.animata-shake</code></td><td>Tremida lateral</td><td>Erros de formulário e respostas erradas</td></tr>
+      <tr><td><code>.animata-pulse</code></td><td>Pulsa levemente</td><td>Botões de continuar, resultado</td></tr>
+      <tr><td><code>.animata-pop</code></td><td>Salta e volta</td><td>Prêmio do giro, pontos creditados</td></tr>
+      <tr><td><code>.animata-stagger</code></td><td>Atraso progressivo</td><td>Entrada dos cards do cardápio</td></tr>
+    </tbody>
+  </table>
+  <pre>@keyframes animata-pop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}</pre>
+
+  <h3>3.9 Layout responsivo: como o app se organiza no celular</h3>
+  <p>O mesmo HTML serve para o computador e para o celular. Quem decide o que muda é o <strong>CSS</strong>, por meio de <em>media queries</em> — blocos de regras que só valem até uma certa largura de tela. No projeto existe um bloco <code>@media (max-width: 767px)</code> dedicado ao celular. Ele não troca o conteúdo: apenas reorganiza, centraliza e diminui o que ficaria apertado em uma tela de 390 pixels.</p>
+  <table>
+    <thead><tr><th>Problema no celular</th><th>Solução aplicada</th><th>Onde está no código</th></tr></thead>
+    <tbody>
+      <tr><td>Títulos serifados encostando nas bordas</td><td>Título menor e texto equilibrado (<code>text-wrap: balance</code>)</td><td><code>section h2</code> dentro do bloco de celular</td></tr>
+      <tr><td>Cabeçalhos alinhados à esquerda, com sobra à direita</td><td>Classe <code>.sec-head</code> centraliza eyebrow, título e texto no celular</td><td>index.html, seções do cardápio, quiz, cadastro e instalar</td></tr>
+      <tr><td>Faixa de categorias com sete colunas espremidas</td><td>Vira um carrossel de “pills” com rolagem lateral e encaixe</td><td><code>#categorias-strip &gt; div</code></td></tr>
+      <tr><td>Um produto por linha, página com 18 mil pixels</td><td>Cards compactos em <strong>duas colunas</strong></td><td><code>#grid-produtos</code> e função <code>renderGridProdutos()</code></td></tr>
+      <tr><td>Botões lado a lado com larguras diferentes</td><td>Classe <code>.sec-acoes</code> empilha e iguala a largura</td><td>Hero, quiz e seção instalar</td></tr>
+      <tr><td>QR Code do PIX esmagando o texto</td><td>No celular o QR fica em cima e o texto embaixo</td><td><code>renderPayDetalhe()</code> no app.js</td></tr>
+      <tr><td>Modais maiores que a tela</td><td>Altura máxima com rolagem interna e alinhamento ao topo</td><td><code>#modal-cadastro</code>, <code>#modal-quiz</code>, <code>#modal-produto-inner</code></td></tr>
+      <tr><td>Campos que fazem o iPhone dar zoom sozinho</td><td><code>font-size: 16px</code> nos campos do cadastro</td><td><code>.glass-input</code></td></tr>
+    </tbody>
+  </table>
+  <p>O trecho abaixo é o coração desse bloco. Repare que cada regra tem um alvo pequeno e específico — é assim que se evita que um ajuste no celular estrague o layout do computador:</p>
+  <pre>@media (max-width: 767px) {
+  html, body { overflow-x: hidden; }
+
+  /* Cabeçalhos de seção centralizados no celular */
+  .sec-head { text-align: center; }
+  .sec-sub  { margin-left: auto; margin-right: auto; max-width: 34rem; }
+
+  /* Botões principais empilhados, todos com a mesma largura */
+  .sec-acoes { flex-direction: column; align-items: stretch; }
+  .sec-acoes &gt; a, .sec-acoes &gt; button { width: 100%; justify-content: center; }
+
+  /* Títulos serifados sem estourar a largura da tela */
+  section h2 { font-size: 1.62rem; line-height: 1.16; text-wrap: balance; }
+
+  /* Faixa de categorias vira carrossel de pills */
+  #categorias-strip &gt; div {
+    display: flex; gap: .55rem; overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  /* Cardápio em duas colunas, com cards mais baixos */
+  #grid-produtos { gap: .7rem; }
+}</pre>
+  <p>No <strong>JavaScript</strong>, a função <code>renderCategoriasStrip()</code> monta os botões da faixa e desenha um ícone SVG por categoria (sanduíche para lanches, garfo e faca para refeições) com a função <code>iconeCategoria()</code>. Quando há poucas categorias, a linha é centralizada; quando há muitas, ela rola para o lado com o dedo:</p>
+  <pre>$("#categorias-strip &gt; div").html(html);
+$("#categorias-strip &gt; div").toggleClass("justify-center", cats.length &lt;= 3);</pre>
+  <p>Já os cards do cardápio usam <code>grid-cols-2</code> no celular e <code>lg:grid-cols-4</code> no computador. A descrição fica limitada a duas linhas (<code>line-clamp-2</code>) e o botão “+ Pedir” ocupa a largura do card, o que mantém todos os cards do mesmo tamanho — a página ficou cerca de <strong>35% mais curta</strong> no celular (de 18.400 para 12.000 pixels de altura).</p>
+  <p>Por fim, o <em>toast</em> (a mensagem que aparece no rodapé, como “item adicionado ao pedido”) tinha uma animação que sobrescrevia o deslocamento horizontal e o jogava para a direita. A correção foi criar uma animação própria que já inclui o <code>translate(-50%)</code>, mantendo a mensagem centralizada em qualquer tela.</p>
+</div>
+
+<!-- CAP 4 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="num">04</div>
+    <div>
+      <div class="ch-kicker">Capítulo quatro</div>
+      <div class="ch-title">JavaScript — app.js por dentro</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <p class="lead">O <code class="inline">app.js</code> concentra todas as regras do app. Ele é uma função imediatamente invocada — <code class="inline">(function ($) { ... })(jQuery)</code> —, o que mantém as variáveis isoladas do resto da página e evita conflitos com qualquer script externo.</p>
+
+  <h3>4.1 Estado global</h3>
+  <p>Tudo o que o app precisa saber em um dado momento fica em um único objeto:</p>
+  <pre>const State = {
+  cardapio: null, usuarios: null, quiz: null, jogos: null,
+  currentUser: null, carrinho: [], pedidos: [], alergias: [],
+  filtro: "todos", estoque: {}, logs: [],
+  pagamento: { forma: "pix", bandeira: "visa", parcelas: "1" },
+  painelAba: "perfil",
+  memoriaDificuldade: "normal"
+};</pre>
+  <p>Manter um só lugar de verdade simplifica o diagnóstico: se algo parece errado na tela, o problema está em <code class="inline">State</code> ou na função de renderização correspondente.</p>
+
+  <h3>4.2 Persistência com localStorage</h3>
+  <pre>const LS = {
+  get(key, def) {
+    try {
+      const v = localStorage.getItem("cantina_" + key);
+      return v === null ? def : JSON.parse(v);
+    } catch (e) { return def; }
+  },
+  set(key, val) {
+    try { localStorage.setItem("cantina_" + key, JSON.stringify(val)); } catch (e) {}
+  }
+};</pre>
+  <p>O prefixo <code class="inline">cantina_</code> evita colisão com outros apps no mesmo domínio, e o <code class="inline">try/catch</code> protege contra navegador em modo privado ou cota cheia.</p>
+  <table>
+    <thead><tr><th>Chave</th><th>Conteúdo</th></tr></thead>
+    <tbody>
+      <tr><td><code>cantina_pontos</code></td><td>Saldo e extrato por usuário</td></tr>
+      <tr><td><code>cantina_perfil_&lt;id&gt;</code></td><td>Foto (data URL) e @usuario</td></tr>
+      <tr><td><code>cantina_sessao</code></td><td>Quem está logado</td></tr>
+      <tr><td><code>cantina_pedidos</code></td><td>Histórico e fila da cantina</td></tr>
+      <tr><td><code>cantina_usuariosExtra</code></td><td>Contas criadas pelo cadastro</td></tr>
+      <tr><td><code>cantina_recorde_memoria_normal</code></td><td>Recorde por dificuldade</td></tr>
+      <tr><td><code>cantina_recorde_relampago</code></td><td>Recorde do desafio de 60 s</td></tr>
+      <tr><td><code>cantina_giro_&lt;id&gt;_&lt;data&gt;</code></td><td>Controle de um giro por dia</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.3 Sistema de pontos e descontos</h3>
+  <p>As faixas são declaradas em ordem crescente, o que corrige o cálculo da próxima meta:</p>
+  <pre>const PONTOS_FAIXAS = [
+  { min: 0,     pct: 0,  label: "Sem desconto ainda" },
+  { min: 10000, pct: 20, label: "20% de desconto nas comidas" },
+  { min: 50000, pct: 50, label: "50% de desconto nas comidas" }
+];
+const PONTOS_POR_REAL = 10; // 10 pontos por R$ 1 em comidas
+
+function getDesconto(pontos) {
+  pontos = pontos == null ? getPontos() : pontos;
+  const faixa = PONTOS_FAIXAS.slice().reverse().find(f =&gt; pontos &gt;= f.min);
+  const proximo = PONTOS_FAIXAS.find(f =&gt; f.min &gt; pontos) || null;
+  return {
+    pct: faixa.pct,
+    label: faixa.label,
+    proximoMarco: proximo ? proximo.min : null,
+    falta: proximo ? proximo.min - pontos : 0,
+    proximoPct: proximo ? proximo.pct : null
+  };
+}</pre>
+  <p>A versão anterior procurava o próximo marco na ordem decrescente e mostrava “50.000” para quem tinha 500 pontos. Com a lista crescente e o <code class="inline">find</code> correto, a próxima meta é sempre a menor acima do saldo.</p>
+
+  <h4>Como os pontos são creditados</h4>
+  <pre>function ganharPontos(qtd, acao) {
+  if (!State.currentUser) return 0;
+  qtd = Math.max(0, Math.floor(qtd));
+  const { todos, conta } = _pontosConta(State.currentUser.id);
+  const antes = conta.total;
+  conta.total += qtd;
+  conta.log.unshift({ ts: new Date().toISOString(), acao, qtd, total: conta.total });
+  conta.log = conta.log.slice(0, 60);
+  LS.set("pontos", todos);
+
+  PONTOS_FAIXAS.forEach(f =&gt; {
+    if (f.pct &gt; 0 &amp;&amp; antes &lt; f.min &amp;&amp; conta.total &gt;= f.min) {
+      toast("Marco desbloqueado: " + f.label + "!");
+    }
+  });
+  renderCarteiraJogos();
+  return conta.total;
+}</pre>
+  <table>
+    <thead><tr><th>Origem</th><th>Pontos</th></tr></thead>
+    <tbody>
+      <tr><td>Bônus de cadastro</td><td>+500</td></tr>
+      <tr><td>Pedido finalizado</td><td>10 por R$ 1,00 em comidas</td></tr>
+      <tr><td>Quiz (por acerto)</td><td>+100</td></tr>
+      <tr><td>Quiz — modo “Pedido Ideal”</td><td>+150 ao concluir</td></tr>
+      <tr><td>Jogo da Memória</td><td>600 / 950 / 1.400 menos penalidades + combos</td></tr>
+      <tr><td>Desafio do Atendente</td><td>75 por acerto × multiplicador de combo + bônus de tempo</td></tr>
+      <tr><td>Monte o Combo</td><td>180 por rodada + 300 se acertar as 5</td></tr>
+      <tr><td>Giro da Sorte</td><td>+50 a +1.000 (1 vez por dia)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.4 Carregamento resiliente dos dados</h3>
+  <pre>const tentar = async (url, valido, fallbackKey, fallbackWin, set) =&gt; {
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const data = await r.json();
+    if (!valido(data)) throw new Error("estrutura inválida");
+    LS.set(fallbackKey, data);
+    set(data);
+  } catch (e) {
+    const cached = LS.get(fallbackKey, null);
+    const data = (cached &amp;&amp; valido(cached)) ? cached : $.extend(true, {}, fallbackWin);
+    set(data);
+  }
+};</pre>
+  <p>São três camadas de segurança: <strong>rede</strong> → <strong>cache local</strong> → <strong>fallback embutido</strong>. Além disso, o resultado é validado por funções como <code class="inline">cardapioValido()</code>, que conferem se existem as listas esperadas.</p>
+  <p>Na hidratação, itens marcados como removidos pelo proprietário são descartados:</p>
+  <pre>State.cardapio.itens = State.cardapio.itens
+  .map(it =&gt; editCard[it.id] ? $.extend({}, it, editCard[it.id]) : it)
+  .filter(it =&gt; !(editCard[it.id] &amp;&amp; editCard[it.id].removido));</pre>
+
+  <h3>4.5 Cadastro de usuários</h3>
+  <p>Uma única função valida e grava tanto o formulário inline quanto o modal:</p>
+  <pre>function salvarNovoUsuario(dados, $err) {
+  const nome = dados.nome.trim();
+  const ano  = parseInt(dados.ano, 10);
+
+  if (nome.split(/\s+/).length &lt; 2) return erro("Digite seu nome completo.");
+  if (!ano || ano &lt; 1920 || ano &gt; 2022) return erro("Ano de nascimento inválido.");
+  if (!dados.localizacao) return erro("Informe a localização do cadastro.");
+  if (dados.cat === "funcionario" &amp;&amp; !dados.area) return erro("Cantina ou outra área?");
+
+  const u = {
+    id: "u" + Date.now().toString(36),
+    papel: dados.cat, nome, email: dados.email,
+    senha: dados.senha, anoNascimento: ano,
+    localizacao: dados.localizacao
+  };
+  if (dados.cat === "aluno") u.turma = dados.turma;
+  else { u.cargo = "Funcionário SENAI"; u.area = dados.area; }
+
+  LS.set("usuariosExtra", [...LS.get("usuariosExtra", []), u]);
+  State.usuarios.usuarios.push(u);
+  State.currentUser = u;
+  LS.set("sessao", { id: u.id });
+  ganharPontos(500, "bônus de cadastro");
+  return u;
+}</pre>
+  <p>Depois de criar a conta, <code class="inline">finalizarCadastro()</code> fecha as janelas, define <code class="inline">State.painelAba = "perfil"</code> e chama <code class="inline">mostrarPainel()</code>, que esconde o bloco de cadastro e exibe a aba de perfil.</p>
+
+  <h3>4.6 Perfil do usuário e foto</h3>
+  <pre>function getPerfil(uid) {
+  const id = uid || (State.currentUser &amp;&amp; State.currentUser.id);
+  return id ? LS.get("perfil_" + id, {}) : {};
+}
+function setPerfil(patch) {
+  LS.set("perfil_" + State.currentUser.id,
+         $.extend({}, getPerfil(), patch));
+}</pre>
+  <p>A foto é reduzida para no máximo 256 px antes de ser salva, para não estourar a cota do navegador:</p>
+  <pre>const reader = new FileReader();
+reader.onload = () =&gt; {
+  const img = new Image();
+  img.onload = () =&gt; {
+    const scale = Math.min(1, 256 / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width  = Math.round(img.width  * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    setPerfil({ foto: canvas.toDataURL("image/jpeg", 0.82) });
+    renderNavPerfil(); renderPainel();
+  };
+  img.src = reader.result;
+};
+reader.readAsDataURL(file);</pre>
+
+  <h3>4.7 Acesso exclusivo dos administradores</h3>
+  <p>Somente seis pessoas podem criar a conta administrativa. O nome é comparado sem acento e sem diferenciar maiúsculas:</p>
+  <pre>const ADMINS_AUTORIZADOS = [
+  "Amira Jamal", "Cicero Neres", "Isabella Araújo",
+  "Sophia Roman", "Júlia Fernandes", "Raissa Silva"
+];
+
+const normalizarNome = (s) =&gt; String(s || "")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/\s+/g, " ").trim();
+
+const ehAdminAutorizado = (nome) =&gt;
+  ADMINS_AUTORIZADOS.some(a =&gt; normalizarNome(a) === normalizarNome(nome));</pre>
+  <p>No cadastro administrativo, a sequência é: validar o nome na lista, exigir senha com pelo menos 4 caracteres, conferir a confirmação, impedir cadastro duplicado e gravar o usuário com <code class="inline">papel: "administrador"</code>. No login, além da lista, a senha precisa coincidir com a que aquela pessoa criou.</p>
+  <div class="callout">
+    <div class="lab">Segurança</div>
+    <p>Como o app é 100% offline, as senhas ficam no <code class="inline">localStorage</code> do próprio aparelho e servem para separar papéis dentro do app — não substituem autenticação de servidor. Para uso com dados sensíveis em rede, o próximo passo seria um backend com autenticação real.</p>
+  </div>
+
+  <h3>4.8 Mini jogos</h3>
+  <h4>Jogo da Memória</h4>
+  <p>Três dificuldades (6, 8 e 10 pares) definidas no JSON. Cada par acertado aumenta o combo; a partir do segundo acerto seguido, um bônus é somado:</p>
+  <pre>g.combo++;
+if (g.combo &gt;= 2) {
+  const bonus = (g.cfg.bonusCombo || 50) * (g.combo - 1);
+  g.comboBonus += bonus;
+}
+// pontuação final
+const base = Math.max(0,
+  g.cfg.pontosBase - g.jogadas * g.cfg.penalidadeJogada - seg * g.cfg.penalidadeSeg);
+const pontos = base + g.comboBonus;</pre>
+  <h4>Desafio do Atendente</h4>
+  <p>Sessenta segundos, quatro opções por rodada e multiplicador por sequência de acertos:</p>
+  <pre>function comboMult(g) {
+  const etapas = (g.cfg.comboEtapas || []).slice().sort((a, b) =&gt; b.minStreak - a.minStreak);
+  return etapas.find(e =&gt; g.streak &gt;= e.minStreak) || null;
+}
+const ganho = Math.round(g.cfg.pontosAcerto * (cm ? cm.mult : 1));</pre>
+  <p>As condições vêm de <code class="inline">jogos.json</code> (sem ovo, sem glúten, sem leite, até R$ 20, só refeição, lanche barato…) e são aplicadas por <code class="inline">itemSatisfaz()</code>.</p>
+  <h4>Monte o Combo</h4>
+  <p>Cinco rodadas em que a pessoa escolhe dois itens que respeitem a restrição e caibam no orçamento:</p>
+  <pre>const todosValidos = g.selecionados.every(it =&gt; itemSatisfaz(it, g.missao.cond));
+const dentro = total &lt;= g.missao.orcamento;
+if (todosValidos &amp;&amp; dentro) { g.pontos += g.cfg.pontosBaseRodada; g.perfeitas++; }</pre>
+  <h4>Giro da Sorte</h4>
+  <p>Sorteia um dos oito prêmios e calcula o ângulo para alinhar o setor sorteado à seta:</p>
+  <pre>const i = Math.floor(Math.random() * GIRO_PREMIOS.length);
+const setorCentro = i * 45 + 22.5;
+const alvo = 360 * 5 + (360 - setorCentro) + (Math.random() * 30 - 15);
+$("#giro-roda").css("transform", "rotate(" + alvo + "deg)");</pre>
+
+  <h3>4.9 Carrinho, descontos e pagamento</h3>
+  <pre>const subtotal  = itens.reduce((s, it) =&gt; s + it.preco * it.qtd, 0);
+const taxa      = itens.reduce((s, it) =&gt; s + 1.5 * it.qtd, 0);
+const desc      = getDesconto();
+const descValor = subtotal * desc.pct / 100;   // só sobre as comidas
+const total     = subtotal - descValor + taxa;</pre>
+  <p>O desconto incide <strong>apenas sobre as comidas</strong>, nunca sobre a embalagem de R$ 1,50 por item. A forma escolhida é gravada no pedido:</p>
+  <pre>const pedido = {
+  id: "PED-" + num, usuarioId: State.currentUser.id,
+  itens: State.carrinho, subtotal, taxaViagem: taxa,
+  descontoPct: desc.pct, descontoValor: descValor, total,
+  formaPagamento: State.pagamento.forma,
+  detalhePagamento: detalhePagamentoTexto(),
+  pontosGanhos: Math.floor(subtotal * PONTOS_POR_REAL),
+  status: "Recebido", criadoEm: new Date().toISOString()
+};</pre>
+  <p>O PIX gera um QR Code desenhado em SVG e um código “copia e cola” com botão de copiar; os cartões mostram a bandeira escolhida (Visa, Mastercard, Elo) e, no crédito, o parcelamento de 1x a 6x.</p>
+
+  <h3>4.10 Login, logout e painéis</h3>
+  <pre>function tentarLogin(email, senha) {
+  const u = State.usuarios.usuarios.find(x =&gt;
+    x.email.toLowerCase() === email.trim().toLowerCase() &amp;&amp;
+    x.senha === senha &amp;&amp; x.papel === _loginPapel);
+  if (!u) return mostrarErro("E-mail ou senha incorretos.");
+  State.currentUser = u;
+  LS.set("sessao", { id: u.id });
+  mostrarPainel();
+}</pre>
+  <p>Há quatro painéis: <strong>aluno/funcionário</strong> (pedidos, pontos, atalhos para jogos), <strong>funcionário da cantina</strong> (fila de pedidos e disponibilidade), <strong>proprietário</strong> (faturamento, ranking, edição do cardápio) e <strong>administrador</strong> (usuários, os 6 criadores autorizados, configurações e logs).</p>
+  <pre>function painelPorPapel() {
+  const r = State.currentUser.papel;
+  if (r === "aluno" || r === "funcionario") return painelComum();
+  if (r === "proprietario") return painelProprietario();
+  if (r === "administrador") return painelAdministrador();
+}</pre>
+
+  <h3>4.11 Eventos delegados</h3>
+  <p>Como grande parte do HTML é criada em tempo de execução, os cliques são registrados no <code class="inline">document</code> — técnica de <em>delegação de eventos</em>:</p>
+  <pre>$(document).on("click", ".btn-add", function (e) {
+  e.stopPropagation();
+  addCarrinho($(this).data("id"), "");
+});
+
+$(document).on("change", "#perfil-foto-input", function (e) {
+  const f = e.target.files &amp;&amp; e.target.files[0];
+  if (f) processarFotoPerfil(f);
+});
+
+$(document).on("submit", "#form-perfil", function (e) {
+  e.preventDefault();
+  const v = $("#perfil-usuario").val().replace(/^@+/, "").trim();
+  setPerfil({ usuario: v ? "@" + v : "" });
+  renderNavPerfil(); renderPainel();
+});</pre>
+
+  <h3>4.12 Service Worker e atualização automática</h3>
+  <pre>navigator.serviceWorker.addEventListener("controllerchange", () =&gt; {
+  if (recarregando) return;
+  recarregando = true;
+  window.location.reload();
+});
+navigator.serviceWorker.register("sw.js").then(reg =&gt; {
+  reg.addEventListener("updatefound", () =&gt; {
+    const nw = reg.installing;
+    nw &amp;&amp; nw.addEventListener("statechange", () =&gt; {
+      if (nw.state === "installed" &amp;&amp; navigator.serviceWorker.controller) {
+        nw.postMessage("SKIP_WAITING");
+      }
+    });
+  });
+});</pre>
+  <p>Assim que uma nova versão é publicada, o app se atualiza sozinho na primeira visita — sem a pessoa precisar limpar o cache.</p>
+</div>
+
+<!-- CAP 5 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="num">05</div>
+    <div>
+      <div class="ch-kicker">Capítulo cinco</div>
+      <div class="ch-title">Dados — arquivos JSON</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <p class="lead">Os quatro arquivos da pasta <code class="inline">dados/</code> são o conteúdo do app. Separar conteúdo de código permite trocar um preço ou adicionar um prato sem tocar em nenhuma linha de JavaScript.</p>
+
+  <h3>5.1 cardapio.json</h3>
+  <pre>{
+  "estabelecimento": "Cantina SENAI",
+  "observacoes": [
+    "Hambúrguer no STEAK: acréscimo de ovo ou fritas por mais R$ 5,00.",
+    "Embalagem para viagem: acréscimo de R$ 1,50 por item."
+  ],
+  "categorias": [
+    { "id": "lanches",   "nome": "Lanches",   "icone": "", "ordem": 1 },
+    { "id": "refeicoes", "nome": "Refeições", "icone": "", "ordem": 2 }
+  ],
+  "itens": [
+    {
+      "id": "l01",
+      "categoria": "lanches",
+      "nome": "Queijo Quente",
+      "preco": 18.0,
+      "descricao": "Pão na chapa com queijo derretido.",
+      "imagem": "img/queijo-quente.jpg",
+      "alergias": ["gluten", "leite"]
+    }
+  ]
+}</pre>
+  <table>
+    <thead><tr><th>Campo</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>Identificador único usado no carrinho e nos pedidos</td></tr>
+      <tr><td><code>categoria</code></td><td>Liga o item a um dos filtros do cardápio</td></tr>
+      <tr><td><code>preco</code></td><td>Valor em reais, sempre com ponto decimal no JSON</td></tr>
+      <tr><td><code>imagem</code></td><td>Caminho relativo da foto real do prato</td></tr>
+      <tr><td><code>alergias</code></td><td>Lista usada para destacar o card e filtrar os jogos</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 usuarios.json</h3>
+  <pre>{
+  "usuarios": [
+    { "id": "u001", "papel": "aluno", "nome": "Ana Beatriz Souza",
+      "usuario": "@anabeatriz", "anoNascimento": 2007,
+      "localizacao": "SENAI - Bloco B", "email": "aluno@senai",
+      "senha": "aluno", "turma": "Téc. Informática - Tarde" }
+  ],
+  "administradoresAutorizados": [
+    "Amira Jamal", "Cicero Neres", "Isabella Araújo",
+    "Sophia Roman", "Júlia Fernandes", "Raissa Silva"
+  ],
+  "papeis": [
+    { "id": "aluno", "nome": "Aluno", "cor": "#7B1E28" },
+    { "id": "funcionario", "nome": "Funcionário", "cor": "#8E1F2F" },
+    { "id": "proprietario", "nome": "Proprietário", "cor": "#5C1A1B" },
+    { "id": "administrador", "nome": "Administrador", "cor": "#6B1220" }
+  ]
+}</pre>
+  <p>A lista <code class="inline">administradoresAutorizados</code> é a fonte oficial dos seis nomes. O app também mantém uma cópia em <code class="inline">app.js</code> (<code class="inline">ADMINS_AUTORIZADOS</code>), para continuar funcionando mesmo se o JSON não carregar.</p>
+
+  <h3>5.3 jogos.json</h3>
+  <pre>{
+  "jogos": [
+    {
+      "id": "memoria",
+      "config": {
+        "numPares": 8, "gridCols": 4, "pontosBase": 950,
+        "penalidadeJogada": 8, "penalidadeSeg": 2, "bonusCombo": 65,
+        "dificuldades": {
+          "facil":   { "numPares": 6,  "gridCols": 3, "pontosBase": 600  },
+          "normal":  { "numPares": 8,  "gridCols": 4, "pontosBase": 950  },
+          "dificil": { "numPares": 10, "gridCols": 5, "pontosBase": 1400 }
+        }
+      }
+    },
+    {
+      "id": "relampago",
+      "config": {
+        "duracaoSeg": 60, "pontosAcerto": 75, "pontosErro": -15,
+        "bonusTempo": 6,
+        "comboEtapas": [
+          { "minStreak": 6, "mult": 3.0, "label": "COMBO 3x" },
+          { "minStreak": 3, "mult": 2.0, "label": "COMBO 2x" },
+          { "minStreak": 2, "mult": 1.5, "label": "COMBO 1.5x" }
+        ]
+      }
+    },
+    { "id": "giro", "config": { "premios": [500,100,1000,150,200,50,750,250], "limiteDiario": 1 } },
+    { "id": "combo", "config": { "rodadas": 5, "pontosBaseRodada": 180, "bonusPerfeito": 300 } }
+  ],
+  "condicoes": [
+    { "id": "sem_ovo",  "texto": "sem ovo",  "filtro": { "alergia_exclui": "ovo" } },
+    { "id": "ate_20",   "texto": "até R$ 20,00", "filtro": { "preco_max": 20 } },
+    { "id": "so_refeicao", "texto": "prato comercial (Refeição)",
+      "filtro": { "categoria": "refeicoes" } }
+  ]
+}</pre>
+  <p>As <strong>condições</strong> são regras reutilizáveis: cada jogo escolhe uma e o código filtra o cardápio com <code class="inline">itemSatisfaz()</code>. Para criar uma condição nova, basta acrescentar um objeto com <code class="inline">filtro.alergia_exclui</code>, <code class="inline">preco_max</code>, <code class="inline">categoria</code> ou <code class="inline">alergias_vazio</code>.</p>
+
+  <h3>5.4 quiz.json</h3>
+  <pre>{
+  "modos": [
+    {
+      "id": "alergias", "nome": "Alergias e Intolerâncias", "tipo": "quiz",
+      "niveis": [{ "min": 5, "titulo": "Guardião da Segurança Alimentar" }],
+      "perguntas": [
+        {
+          "id": "a1",
+          "pergunta": "Quem tem alergia a ovo pode comer Hambúrguer?",
+          "opcoes": [
+            { "texto": "Pão Com Ovo", "correta": false },
+            { "texto": "Hambúrguer", "correta": true }
+          ],
+          "explicacao": "O Hambúrguer leva apenas pão e carne."
+        }
+      ]
+    },
+    { "id": "pedido",  "tipo": "perfil", "perguntas": [] },
+    { "id": "desafio", "tipo": "quiz",   "perguntas": [] }
+  ]
+}</pre>
+  <p>No modo <code class="inline">quiz</code>, cada acerto vale 100 pontos. No modo <code class="inline">perfil</code>, as opções somam pesos por item e o app recomenda o prato que melhor combina, com bônus de 150 pontos.</p>
+
+  <div class="callout">
+    <div class="lab">Como editar com segurança</div>
+    <p>Abra o JSON em qualquer editor de texto, mantenha as vírgulas entre os objetos e valide em <em>jsonlint.com</em> antes de salvar. Um JSON inválido faz o app cair no fallback embutido — ele não quebra, mas passa a mostrar os dados antigos.</p>
+  </div>
+</div>
+
+<!-- CAP 6 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="num">06</div>
+    <div>
+      <div class="ch-kicker">Capítulo seis</div>
+      <div class="ch-title">PWA — manifest e Service Worker</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <p class="lead">Dois arquivos transformam o site em aplicativo: o <code class="inline">manifest.json</code> diz ao sistema como o app se chama e qual ícone usar; o <code class="inline">sw.js</code> guarda os arquivos no aparelho para funcionar sem internet.</p>
+
+  <h3>6.1 manifest.json</h3>
+  <pre>{
+  "name": "Cantina SENAI — Pratos &amp; Lanches",
+  "short_name": "Cantina SENAI",
+  "description": "Cardápio digital, pedidos sem fila, pontos, jogos e quiz.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF5E8",
+  "theme_color": "#6B1220",
+  "icons": [
+    { "src": "icones/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icon-maskable-512.png", "sizes": "512x512",
+      "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Cardápio", "url": "./#cardapio" },
+    { "name": "Meu Perfil", "url": "./#area-cadastro" },
+    { "name": "Mini Jogos", "url": "./#mini-jogos" }
+  ]
+}</pre>
+  <table>
+    <thead><tr><th>Chave</th><th>Por que importa</th></tr></thead>
+    <tbody>
+      <tr><td><code>display: standalone</code></td><td>Abre sem a barra do navegador, como app nativo</td></tr>
+      <tr><td><code>theme_color</code></td><td>Colore a barra de status no tom vinho</td></tr>
+      <tr><td><code>maskable</code></td><td>Ícone que se adapta ao formato do Android</td></tr>
+      <tr><td><code>shortcuts</code></td><td>Atalhos ao segurar o ícone do app</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 Service Worker — instalação do cache</h3>
+  <pre>const CACHE = "cantina-senai-v45";
+
+const CORE = [
+  "./", "./index.html", "./campanha.html", "./ajuda.html",
+  "./manual-cantina-senai.html", "./manifest.json", "./animata.css",
+  "./app.js", "./sw.js",
+  "./dados/cardapio.json", "./dados/usuarios.json",
+  "./dados/quiz.json", "./dados/jogos.json",
+  "./fontes/CreatoDisplay-Regular.woff",
+  "./fontes/CreatoDisplay-Bold.woff",
+  "./fontes/CreatoDisplay-ExtraBold.woff"
+];
+
+self.addEventListener("install", (event) =&gt; {
+  event.waitUntil((async () =&gt; {
+    const cache = await caches.open(CACHE);
+    await Promise.all([
+      ...CORE.map((url) =&gt; cache.add(url).catch(() =&gt; {})),
+      ...IMGS.map((url) =&gt; cache.add(url).catch(() =&gt; {})),
+      ...ICONES.map((url) =&gt; cache.add(url).catch(() =&gt; {}))
+    ]);
+    await self.skipWaiting();
+  })());
+});</pre>
+  <p>O pré-cache é <strong>não atômico</strong>: se uma foto falhar, o restante continua sendo guardado. Sem esse cuidado, um único arquivo ausente impediria a instalação do app inteiro.</p>
+
+  <h3>6.3 Estratégias de resposta</h3>
+  <table>
+    <thead><tr><th>Tipo de arquivo</th><th>Estratégia</th><th>Motivo</th></tr></thead>
+    <tbody>
+      <tr><td>Páginas HTML</td><td>Rede primeiro, cache depois</td><td>Sempre pegar a versão nova; offline usa a guardada</td></tr>
+      <tr><td>JSON de dados</td><td>Rede primeiro, cache depois</td><td>Cardápio atualizado tem prioridade</td></tr>
+      <tr><td>JS, CSS, fontes, imagens</td><td>Cache primeiro, rede em paralelo</td><td>Abertura instantânea; atualiza em segundo plano</td></tr>
+      <tr><td>CDNs externos</td><td>Cache primeiro</td><td>Tailwind e jQuery ficam disponíveis offline</td></tr>
+    </tbody>
+  </table>
+  <pre>self.addEventListener("fetch", (event) =&gt; {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req).then((resp) =&gt; {
+        caches.open(CACHE).then((c) =&gt; c.put(req, resp.clone()));
+        return resp;
+      }).catch(() =&gt; caches.match(req).then((c) =&gt; c || caches.match("./index.html")))
+    );
+    return;
+  }
+  ...
+});</pre>
+
+  <h3>6.4 Atualização e limpeza de versões</h3>
+  <pre>self.addEventListener("activate", (event) =&gt; {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) =&gt; Promise.all(keys.filter((k) =&gt; k !== CACHE).map((k) =&gt; caches.delete(k))))
+      .then(() =&gt; self.clients.claim())
+  );
+});</pre>
+  <div class="callout">
+    <div class="lab">Regra de ouro</div>
+    <p>Toda vez que alterar um arquivo do app, troque a versão do cache (<code class="inline">v45</code> → <code class="inline">v46</code>). É esse nome que força o navegador a baixar tudo de novo e apagar a versão antiga.</p>
+  </div>
+</div>
+
+<!-- CAP 7 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="num">07</div>
+    <div>
+      <div class="ch-kicker">Capítulo sete</div>
+      <div class="ch-title">Passo a passo para instalar e usar offline</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <p class="lead">Instalar leva menos de um minuto. A única regra é abrir o app uma vez com internet: nesse primeiro acesso o Service Worker baixa o cardápio, as fotos, as fontes e os jogos para o aparelho.</p>
+
+  <h3>7.1 No celular Android (Chrome ou Edge)</h3>
+  <ol class="steps">
+    <li>Conecte o celular ao Wi-Fi e abra o endereço do app no Chrome.</li>
+    <li>Toque no botão <strong>“Instalar App”</strong> no topo da página. Se ele não aparecer, toque no menu <strong>⋮</strong> no canto superior direito.</li>
+    <li>Escolha <strong>“Instalar aplicativo”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</li>
+    <li>Confirme em <strong>Instalar</strong>. O ícone da Cantina SENAI aparece na tela inicial, junto dos outros apps.</li>
+    <li>Abra pelo ícone: o app roda em tela cheia, sem barra de endereço.</li>
+    <li><strong>Teste o modo offline:</strong> ative o modo avião e abra o app de novo. Cardápio, fotos, jogos e perfil continuam funcionando.</li>
+  </ol>
+
+  <h3>7.2 No iPhone ou iPad (Safari)</h3>
+  <ol class="steps">
+    <li>Abra o endereço no <strong>Safari</strong> (no iPhone, outros navegadores não instalam PWA).</li>
+    <li>Toque no ícone <strong>Compartilhar</strong> — o quadrado com a seta para cima, na barra inferior.</li>
+    <li>Role a lista e toque em <strong>“Adicionar à Tela de Início”</strong>.</li>
+    <li>Dê o nome <em>Cantina SENAI</em> e toque em <strong>Adicionar</strong>.</li>
+    <li>Abra pelo ícone na tela inicial e aguarde alguns segundos na primeira abertura.</li>
+    <li><strong>Teste o modo offline:</strong> desligue o Wi-Fi e os dados móveis e abra o app novamente.</li>
+  </ol>
+  <div class="callout q">
+    <div class="lab">Dica para iPhone</div>
+    <p>Se as fotos demorarem a aparecer offline, abra o app uma vez com internet e role o cardápio até o fim. Isso faz o navegador baixar todas as imagens para o cache.</p>
+  </div>
+
+  <h3>7.3 No computador — Windows ou Mac (Chrome ou Edge)</h3>
+  <ol class="steps">
+    <li>Abra o endereço do app no Chrome ou no Edge.</li>
+    <li>Clique no ícone de <strong>instalação</strong> que aparece à direita da barra de endereço — um pequeno monitor com uma seta.</li>
+    <li>Se o ícone não aparecer, abra o menu <strong>⋮</strong> → <strong>“Salvar e compartilhar”</strong> → <strong>“Instalar página como app”</strong>.</li>
+    <li>Confirme em <strong>Instalar</strong>. O app abre em uma janela própria e ganha atalho na área de trabalho e no menu Iniciar.</li>
+    <li><strong>Teste o modo offline:</strong> desconecte o cabo de rede ou desligue o Wi-Fi e reabra o app pelo atalho.</li>
+  </ol>
+
+  <h3>7.4 Usar o app totalmente offline</h3>
+  <ul>
+    <li>O <strong>cardápio</strong>, as <strong>fotos</strong>, os <strong>4 jogos</strong>, o <strong>quiz</strong> e o <strong>manual</strong> ficam guardados no aparelho.</li>
+    <li><strong>Cadastro, perfil, foto, pontos e pedidos</strong> são salvos no <code class="inline">localStorage</code> — continuam lá ao fechar e reabrir o app.</li>
+    <li>O <strong>giro da roleta</strong> funciona offline e respeita o limite de uma vez por dia.</li>
+    <li>Os pedidos ficam na fila local; quando o aparelho voltar à internet, nada se perde.</li>
+  </ul>
+  <div class="callout">
+    <div class="lab">Atenção</div>
+    <p>Limpar os dados do site no navegador apaga pontos, perfil e histórico de pedidos daquele aparelho. É o equivalente a “desinstalar e perder a conta local”.</p>
+  </div>
+
+  <h3>7.5 Gerar um APK para Android (opcional)</h3>
+  <ol class="steps">
+    <li>Publique o app em uma hospedagem com HTTPS — GitHub Pages, Netlify ou Vercel funcionam gratuitamente.</li>
+    <li>Acesse <strong>pwabuilder.com</strong> e cole o endereço publicado.</li>
+    <li>O serviço analisa o manifest e o Service Worker e mostra a pontuação do PWA.</li>
+    <li>Clique em <strong>Package for stores</strong> → <strong>Android</strong> e baixe o pacote.</li>
+    <li>No celular, autorize a instalação de “fontes desconhecidas” e abra o arquivo <code class="inline">.apk</code> gerado.</li>
+  </ol>
+  <p>O APK é apenas uma embalagem: continua sendo o mesmo app, com as mesmas atualizações automáticas vindas do site.</p>
+
+  <h3>7.6 Publicar o app na internet</h3>
+  <table>
+    <thead><tr><th>Serviço</th><th>Como publicar</th><th>Custo</th></tr></thead>
+    <tbody>
+      <tr><td>GitHub Pages</td><td>Envie a pasta <code>public/</code> para um repositório e ative o Pages nas configurações</td><td>Gratuito</td></tr>
+      <tr><td>Netlify</td><td>Arraste a pasta <code>public/</code> para o painel em “Deploys”</td><td>Gratuito</td></tr>
+      <tr><td>Vercel</td><td>Importe o repositório e defina <code>public</code> como diretório de saída</td><td>Gratuito</td></tr>
+    </tbody>
+  </table>
+  <p>Depois de publicado, qualquer pessoa pode instalar o app pelo celular ou pelo computador usando os passos anteriores.</p>
+</div>
+
+<!-- CAP 8 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="num">08</div>
+    <div>
+      <div class="ch-kicker">Capítulo oito</div>
+      <div class="ch-title">Administradores, manutenção e FAQ</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <h3>8.1 Os seis administradores e criadores</h3>
+  <p>O acesso administrativo é restrito a seis pessoas, reconhecidas pelo nome completo:</p>
+  <table>
+    <thead><tr><th>#</th><th>Administrador(a)</th><th>Como entra</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Amira Jamal</td><td>Primeiro acesso → cria a própria senha</td></tr>
+      <tr><td>2</td><td>Cicero Neres</td><td>Primeiro acesso → cria a própria senha</td></tr>
+      <tr><td>3</td><td>Isabella Araújo</td><td>Primeiro acesso → cria a própria senha</td></tr>
+      <tr><td>4</td><td>Sophia Roman</td><td>Primeiro acesso → cria a própria senha</td></tr>
+      <tr><td>5</td><td>Júlia Fernandes</td><td>Primeiro acesso → cria a própria senha</td></tr>
+      <tr><td>6</td><td>Raissa Silva</td><td>Primeiro acesso → cria a própria senha</td></tr>
+    </tbody>
+  </table>
+  <h4>Como criar a senha de administrador</h4>
+  <ol class="steps">
+    <li>Na página inicial, vá até a <strong>Área de Cadastro</strong> e clique em <strong>“Acesso exclusivo: Administradores”</strong>.</li>
+    <li>Na janela de login, clique em <strong>“Primeiro acesso de Administrador? Cadastre sua senha exclusiva”</strong>.</li>
+    <li>Digite seu nome completo exatamente como na lista (a digitação aceita variações de acento e maiúsculas).</li>
+    <li>Crie uma senha com pelo menos 4 caracteres e repita no campo de confirmação.</li>
+    <li>Clique em <strong>“Cadastrar senha de Administrador”</strong>. A conta é criada e o painel abre na hora.</li>
+    <li>Nas próximas vezes, use a mesma janela com <strong>nome + senha</strong>.</li>
+  </ol>
+  <div class="callout">
+    <div class="lab">Bloqueio automático</div>
+    <p>Qualquer nome fora da lista é recusado com a mensagem “Este nome não está na lista de administradores e criadores autorizados”. O painel administrativo só abre depois dessa validação dupla: nome autorizado <em>e</em> senha correta.</p>
+  </div>
+
+  <h4>Onde a senha fica guardada</h4>
+  <p>As senhas dos administradores são gravadas em uma chave própria do navegador, <code class="inline">cantina_admins</code>, separada da lista comum de usuários. Essa separação é intencional: se outra parte do app reescrever a lista de contas, a senha do administrador continua intacta. A função <code class="inline">sincronizarAdmins()</code>, chamada quando os dados carregam, faz o caminho inverso e recupera senhas antigas que estejam apenas em <code class="inline">cantina_usuariosExtra</code>.</p>
+  <p>Ao abrir o login de administrador, o app mostra a lista das seis pessoas com um ✓ para quem já criou senha <em>naquele aparelho</em> e “sem senha” para quem ainda não criou. Como tudo fica no armazenamento local, a senha criada no computador não vale no celular: cada aparelho tem seu próprio cadastro de senhas.</p>
+  <p>Se alguém esquecer a senha, a lista traz o link <strong>“Redefinir”</strong> ao lado do nome: ele apaga somente aquela senha neste aparelho e libera o primeiro acesso de novo. O campo “Mostrar senha” (no login) e a caixa “Mostrar senhas” (no cadastro) ajudam a conferir a digitação antes de salvar.</p>
+  <div class="callout">
+    <div class="lab">Segurança na demonstração</div>
+    <p>A redefinição é livre porque o app é estático e funciona sem servidor. Em um sistema de produção, essa operação exigiria confirmação de identidade (e-mail ou código enviado ao administrador) e as senhas seriam guardadas como hash em um banco de dados, nunca em texto puro no navegador.</p>
+  </div>
+
+  <h3>8.2 O que o painel administrativo oferece</h3>
+  <ul>
+    <li>Contagem de alunos, funcionários, administradores e pedidos.</li>
+    <li>Situação dos seis criadores: <strong>senha criada</strong> ou <strong>pendente</strong>.</li>
+    <li>Tabela de usuários com papel, turma/área e localização do cadastro.</li>
+    <li>Criação e remoção de contas comuns (administradores só pelo cadastro exclusivo).</li>
+    <li>Configuração do nome da cantina e do horário de funcionamento.</li>
+    <li>Logs das últimas ações do sistema.</li>
+  </ul>
+
+  <h3>8.3 Manutenção rápida</h3>
+  <table>
+    <thead><tr><th>Quero…</th><th>Onde mexer</th></tr></thead>
+    <tbody>
+      <tr><td>Trocar um preço</td><td><code>dados/cardapio.json</code> → campo <code>preco</code></td></tr>
+      <tr><td>Adicionar um prato</td><td>Novo objeto em <code>itens</code> + foto em <code>img/</code></td></tr>
+      <tr><td>Criar uma condição de jogo</td><td><code>dados/jogos.json</code> → lista <code>condicoes</code></td></tr>
+      <tr><td>Mudar prêmios da roleta</td><td><code>dados/jogos.json</code> → <code>giro.config.premios</code></td></tr>
+      <tr><td>Editar o texto de uma pergunta</td><td><code>dados/quiz.json</code></td></tr>
+      <tr><td>Publicar uma atualização</td><td>Alterar arquivos + trocar <code>CACHE = "v45"</code> para <code>v46</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.4 Perguntas frequentes</h3>
+  <h4>O app funciona sem internet?</h4>
+  <p>Sim, depois da primeira visita com internet. Cardápio, fotos, jogos, quiz, perfil e pontos ficam no aparelho.</p>
+  <h4>Onde ficam os pontos e a foto de perfil?</h4>
+  <p>No <code class="inline">localStorage</code> do navegador, por usuário. Cada aparelho tem os seus próprios dados.</p>
+  <h4>Perdi a senha de administrador, e agora?</h4>
+  <p>As senhas ficam na nuvem: para recuperar o acesso, use o link “Redefinir” na tela de login de administrador. Ele apaga a senha no banco e no aparelho, liberando um novo primeiro acesso.</p>
+  <h4>Por que os cards não usam mais a Magic Retro?</h4>
+  <p>Por decisão de design: a Magic Retro ficou reservada à marca e aos grandes títulos, e a Creato Display trouxe mais clareza aos nomes dos pratos, preços e painéis.</p>
+  <h4>O desconto é aplicado em todo o pedido?</h4>
+  <p>Não. O percentual de fidelidade incide somente sobre o valor das comidas. A embalagem de R$ 1,50 por item é sempre cobrada à parte.</p>
+  <h4>Quantas vezes posso girar a roleta?</h4>
+  <p>Uma vez por dia, por conta. O controle é feito pela data do aparelho.</p>
+
+  <h3>8.5 Checklist de entrega</h3>
+  <ul>
+    <li>Cardápio com fotos reais e alérgenos marcados.</li>
+    <li>Cadastro com nome completo, ano de nascimento, localização e categoria.</li>
+    <li>Pergunta condicional “Cantina ou outra área?” para funcionários.</li>
+    <li>Aba de perfil com foto, nome de usuário e saída da conta.</li>
+    <li>Pontos com descontos de 20% e 50% aplicados corretamente.</li>
+    <li>Quatro mini jogos e quiz creditando pontos.</li>
+    <li>Pagamento por PIX, crédito e débito com detalhes no pedido.</li>
+    <li>Cadastro exclusivo dos seis administradores.</li>
+    <li>Instalação e uso offline testados em celular e computador.</li>
+  </ul>
+</div>
+
+<!-- ENCERRAMENTO -->
+<div class="ending">
+  <div class="arc"></div>
+  <div class="big">Feito com carinho<br>para a Cantina <em>SENAI</em></div>
+  <div class="sm">Pratos &amp; Lanches &middot; Edição 2026</div>
+  <div class="quote">&#10022;</div>
+  <div class="footer-note">Manual Técnico &middot; Versão do cache v47 &middot; Documento gerado a partir do código-fonte do app</div>
+</div>
+
+</div>
+</body>
+</html>
